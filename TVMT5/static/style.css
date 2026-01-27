@@ -1,0 +1,174 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: #1a1a2e;
+    color: #eee;
+    min-height: 100vh;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #333;
+}
+
+h1 {
+    color: #00d4ff;
+}
+
+h2 {
+    margin-bottom: 15px;
+    color: #ccc;
+}
+
+.status {
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 14px;
+}
+
+.status.online {
+    background: #0a3d2e;
+    color: #00ff88;
+}
+
+.status.offline {
+    background: #3d0a0a;
+    color: #ff4444;
+}
+
+.upload-section, .confirmation-section, .trades-section {
+    background: #16213e;
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+.drop-zone {
+    border: 2px dashed #444;
+    border-radius: 10px;
+    padding: 40px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.drop-zone:hover, .drop-zone.dragover {
+    border-color: #00d4ff;
+    background: rgba(0, 212, 255, 0.1);
+}
+
+.hidden {
+    display: none;
+}
+
+.trade-details {
+    display: grid;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.detail-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.label {
+    width: 120px;
+    color: #888;
+}
+
+.value {
+    font-weight: bold;
+    font-size: 18px;
+}
+
+.pips {
+    color: #888;
+    font-size: 14px;
+}
+
+input, select {
+    background: #0f0f23;
+    border: 1px solid #333;
+    color: #eee;
+    padding: 8px 12px;
+    border-radius: 5px;
+    font-size: 16px;
+}
+
+.actions {
+    display: flex;
+    gap: 10px;
+}
+
+.btn {
+    padding: 12px 24px;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.btn-primary {
+    background: #00d4ff;
+    color: #000;
+}
+
+.btn-primary:hover {
+    background: #00b8e6;
+}
+
+.btn-secondary {
+    background: #333;
+    color: #eee;
+}
+
+.btn-secondary:hover {
+    background: #444;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid #333;
+}
+
+th {
+    color: #888;
+    font-weight: normal;
+}
+
+.status-pending_confirmation { color: #ffaa00; }
+.status-pending_execution { color: #ffaa00; }
+.status-waiting_price { color: #ffaa00; }
+.status-active { color: #00ff88; }
+.status-breakeven { color: #00d4ff; }
+.status-closed_tp { color: #00ff88; }
+.status-closed_sl { color: #ff4444; }
+.status-cancelled { color: #888; }
+.status-failed { color: #ff4444; }
+
+.direction-buy { color: #00ff88; }
+.direction-sell { color: #ff4444; }

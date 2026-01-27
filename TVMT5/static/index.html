@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TVMT5 - TradingView to MT5</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>TVMT5</h1>
+            <div id="status" class="status offline">MT5: Offline</div>
+        </header>
+
+        <section class="upload-section">
+            <h2>Upload Screenshot</h2>
+            <div id="drop-zone" class="drop-zone">
+                <p>Drag & drop screenshot here or click to upload</p>
+                <input type="file" id="file-input" accept="image/*" hidden>
+            </div>
+        </section>
+
+        <section id="confirmation-section" class="confirmation-section hidden">
+            <h2>Confirm Trade</h2>
+            <div class="trade-details">
+                <div class="detail-row">
+                    <span class="label">Instrument:</span>
+                    <span id="conf-instrument" class="value"></span>
+                </div>
+                <div class="detail-row">
+                    <span class="label">Direction:</span>
+                    <span id="conf-direction" class="value"></span>
+                </div>
+                <div class="detail-row">
+                    <span class="label">Entry:</span>
+                    <span id="conf-entry" class="value"></span>
+                </div>
+                <div class="detail-row">
+                    <span class="label">Stop Loss:</span>
+                    <span id="conf-sl" class="value"></span>
+                    <span id="conf-sl-pips" class="pips"></span>
+                </div>
+                <div class="detail-row">
+                    <span class="label">Take Profit:</span>
+                    <span id="conf-tp" class="value"></span>
+                    <span id="conf-tp-pips" class="pips"></span>
+                </div>
+                <div class="detail-row">
+                    <span class="label">Risk/Reward:</span>
+                    <span id="conf-rr" class="value"></span>
+                </div>
+                <div class="detail-row">
+                    <span class="label">Lot Size:</span>
+                    <input type="number" id="conf-lot" step="0.01" min="0.01">
+                </div>
+                <div class="detail-row">
+                    <span class="label">Execution:</span>
+                    <select id="conf-mode">
+                        <option value="immediate">Execute Now</option>
+                        <option value="wait_for_price">Wait for Price</option>
+                    </select>
+                </div>
+            </div>
+            <div class="actions">
+                <button id="btn-confirm" class="btn btn-primary">Confirm Trade</button>
+                <button id="btn-cancel" class="btn btn-secondary">Cancel</button>
+            </div>
+        </section>
+
+        <section class="trades-section">
+            <h2>Recent Trades</h2>
+            <table id="trades-table">
+                <thead>
+                    <tr>
+                        <th>Time</th>
+                        <th>Instrument</th>
+                        <th>Direction</th>
+                        <th>Entry</th>
+                        <th>SL</th>
+                        <th>TP</th>
+                        <th>Lot</th>
+                        <th>Status</th>
+                        <th>P/L</th>
+                    </tr>
+                </thead>
+                <tbody id="trades-body">
+                </tbody>
+            </table>
+        </section>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>

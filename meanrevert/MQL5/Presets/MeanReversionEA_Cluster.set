@@ -1,0 +1,64 @@
+; MeanReversionEA - Cluster-Based ML Selection
+; Selected from "stable region" of parameter space
+; More likely to generalize than pure profit optimization
+;
+; Expected: $544 profit, PF 4.96, DD 1.60%, 5 trades
+
+; === ML-SELECTED PARAMETERS (CLUSTER METHOD) ===
+InpBBPeriod=15
+InpBBDeviation=1.50
+InpRSIPeriod=7
+InpRSIOversold=25
+InpRSIOverbought=60
+InpADXPeriod=10
+InpADXThreshold=25
+InpRiskRewardRatio=2.25
+InpATRPeriod=10
+InpATRMultiplier=2.50
+InpEMAPeriod=200
+
+; === FIXED RISK PARAMETERS ===
+InpRiskPercent=1.0
+InpMaxPositions=4
+InpMaxPosPerSymbol=1
+InpMaxDailyLossPct=3.0
+InpMaxSpreadPoints=20
+
+; === SESSION FILTER ===
+InpUseLondonSession=true
+InpUseNewYorkSession=true
+InpLondonStartHour=6
+InpLondonEndHour=18
+InpNewYorkStartHour=11
+InpNewYorkEndHour=23
+InpGMTOffset=0
+
+; === TRADE SETTINGS ===
+InpMagicNumber=123456
+InpSlippage=10
+InpTradeComment=MeanRevEA
+InpCloseOnFriday=true
+InpFridayCloseHour=20
+
+; === REGIME FILTER (DISABLED) ===
+InpUseRegimeFilter=false
+InpATRBaselinePeriod=100
+InpATRHighMultiplier=1.5
+InpATRLowMultiplier=0.5
+
+; === DRIFT DETECTION (DISABLED) ===
+InpUseDriftDetection=false
+InpDriftDDMultiplier=1.5
+InpDriftWRThreshold=0.8
+InpDriftPFThreshold=1.0
+InpDriftRollingTrades=15
+
+; === BASELINE FROM TRAINING ===
+InpBaselineMaxDD=1.60
+InpBaselineWinRate=80.0
+InpBaselinePF=4.96
+
+; === DEBUG ===
+InpDebugMode=false
+InpLogTrades=true
+InpShowDashboard=true

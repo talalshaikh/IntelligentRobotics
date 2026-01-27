@@ -1,0 +1,249 @@
+          
+                          
+        Neck Breaker Strategy 
+        Big fishes (world banks) are exploiting small traders. 90% small traders fail by 
+              
+        using  conventional  trading  methods  which  don’t  work.  This  is  time  to  take 
+        revenge from big fishes and extracting huge profits from market. Let’s break the 
+        neck of big fishes. This strategy will make you millionaire in a year or two.   
+           
+                          Copyright © 2022 zain1123(fiverr) 
+                             All Rights Reserved. 
+          This eBook is copyright protected. No part of this book may be reproduced, distributed, sold or transmitted in any 
+          form or by any means, electronic or mechanical, including photocopying, recording, or any information storage and 
+          retrieval system, without prior written permission of the Author. Legal action will be pursued if this is breached. 
+                
+          
+                         My Story 
+                                       Three years ago, one of my friends told me about forex. I was interested in forex and started 
+                                      learning it from web. I became crazy to earn lot of money from it and upgrade my lifestyle. So, I 
+                                      started to read books thinking that I can learn advance forex from books. I spent almost 2 years 
+                                      to  back  test  and  trade  many  interesting  strategies  which  I  learnt  from  books  and  web. 
+                                      Unfortunately,  nothing  worked  for  me  and  I  concluded  that  this  market  is  completely 
+                                      unpredictable (if you gain something you will lose it soon). I quit trading at that time and promised 
+                                      myself to come back soon with much powerful forex strategy and planning. I am also talented 
+                                      engineer and researcher with critical thinking and problems solving mind (I also run a software 
+                                      company). So, I started to think forex according to my own engineering perspective. I was trying 
+                                      again and again to crack forex and one day my mind triggered. I discovered a mathematical model 
+                                      whose output was unbelievable. At that time, all my disappointment was gone and I was super 
+                                      excited. That was the most luckiest moment in my life when I got this idea. I like tourism and 
+                                      dream to visit whole world. So, beyond my own trading I decided to sell my strategy all around 
+                                      the world and make friends. I am sure you will be a successful trader soon and then I will visit you 
+                                      (if you like). We will party together and enjoy our success. I am giving you a hen which gives golden 
+                                      eggs. I named this strategy neck breaking because I have broken neck of market by getting huge 
+                                      profits and risking only few dollars. Let’s move towards strategy. 
+                         Strategy Description 
+                                       This is a simple but very productive strategy to gain huge profits and risk minor money. You will 
+                                      try to complete a round of 5 to 7 trades. If you successfully complete round, enjoy a huge profit 
+                                      of several thousand dollars. If you fail to complete the round, bear a minor loss of only 3 dollars. 
+                                      Winning consecutive trades is the key to this strategy. If I describe this strategy in other words, it 
+                                      is a mathematical model which converts your ordinary 1:2 to 1:5 trades into 1:2000 to 1:7000 
+                                      trade (it means your reward is 2000 to 7000 times more than risk). The whole model is shown in 
+                                      table form. So, you need to understand tables below. Read this document completely for better 
+                                      understanding. 
+                          
+                         Convert 1:2 Trades in a 1:2186 Trade 
+                                       
+                                        Stage         Lot          Profit                                 Loss          Effective R:R 
+                                        1             0.01         6                      = $6            $3            $3 / $6       = 1:2 
+                                        2             0.03         18 + 6             = $24               $3            $3 / $24     = 1:8 
+                                        3             0.09         54 + 24           = $78                $3            $3 / $78     = 1:26 
+                                        4             0.27         162 + 78         = $240                $3            $3 / $240   = 1:80 
+                                        5             0.81         486 + 240       = $726                 $3            $3 / $726   = 1:242 
+                                        6             2.43         1458 + 726    = $2184                  $3            $3 / $2184 = 1:728 
+                                        7             7.29         4374 + 2184  = $6558                   $3            $3 / $6558 = 1:2186 
+                                                                                   Table 1 (1:2 system, TP = 60pip, SL = 30pip) 
+                                   I am explaining how to trade this table step wise. 
+                               1.  Take a trade for first stage with a lot size 0.01 and risk to reward 1:2 (SL = 30, TP = 60). If you lose 
+                                     the first stage trade, round is over with a loss of $3 and you will start a new round again. If you 
+                                     win first stage trade, move to second stage (open a trade with 0.03 lot size and risk to reward of 
+                                     1:2). 
+                               2.  If you lose second stage trade, round is over with a loss of $3 ($9 loss in second stage - $6 profit 
+                                     in first stage = $3 overall loss) and you will restart round from first stage. If you win second stage 
+                                     trade, move to third stage (open a trade with 0.09 lot size and risk to reward of 1:2). 
+                               3.  If you lose third stage trade, round is over with a loss of $3 ($27 loss in third stage - $24 profit in 
+                                     first two stages = $3 overall loss) and you will start again from first stage. If you win third stage 
+                                     trade, move to fourth stage (open a trade with 0.27 lot size and risk to reward of 1:2). Similarly 
+                                     keep trading till 7th stage. 
+                               4.  If you successfully achieved 7th stage, you will gain a huge profit of $6558 risking only $3. You have 
+                                     converted your 1:2 trades in 1:2186. If you complete only one round of this system, your account 
+                                     will touch to sky. 
+                               5.  In general, if you lose any stage before achieving target stage the round will over with a minor 
+                                     loss of only $3 and you will start another round with the hope to achieve target this time. If you 
+                                     successfully win the target stage then enjoy a big profit of $6558. 
+                               6.  I explained table 1. Remaining all tables have same trading procedure. 
+                          
+                                     Stage        Lot         Profit                                    Loss        Effective R:R 
+                                     1            0.1         60                        = $60           $30         $30 / $60       = 1:2 
+                                     2            0.3         180 + 60             = $240               $30         $30 / $240     = 1:8 
+                                     3            0.9         540 + 240           = $780                $30         $30 / $780     = 1:26 
+                                     4            2.7         1620 + 780         = $2400                $30         $30 / $2400   = 1:80 
+                                     5            8.1         4860 + 2400       = $7260                 $30         $30 / $7260   = 1:242 
+                                     6            24.3        14580 + 7260    = $21840                  $30         $30 / $21840 = 1:728 
+                                     7            72.9        43740 + 21840  =$65580                    $30         $30 / $65580 = 1:2186 
+                                                                        Table 2  (1:2 system, TP = 60pip, SL = 30pip) 
+                                      
+                                     Table 2 is similar as table 1 but its initial lot is 0.1 and $30 risk. If you are big account holder than 
+                                     trade table 2. 7th stage will give you $65580 profit. Still your risk is only $30. Such huge profits. A 
+                                     single round is enough to change some one’s life. 
+                                     Tip: A small account holder ($500 to $1000) should complete two rounds of table 1. After two 
+                                     round profit your account will more than $12k. Now you can start trading table 2. 
+                          
+                          
+                          
+                         Convert 1:3 Trades in a 1:4095 Trade 
+                          
+                                       Stage         Lot            Profit                                 Loss        Effective R:R 
+                                       1             0.01           9                     = $9             $3          $3 / $9         = 1:3 
+                                       2             0.04           36 + 9            = $45                $3          $3 / $45       = 1:15 
+                                       3             0.16           144 + 45       = $189                  $3          $3 / $189     = 1:63 
+                                       4             0.64           576 + 189     = $765                   $3          $3 / $765     = 1:255 
+                                       5             2.56           2304 + 765   = $3069                   $3          $3 / $3069   = 1:1023 
+                                       6             10.24          9216 + 3069 = $12285                   $3          $3 / $12285 = 1:4095 
+                                                                 Table 3  (1:3 system, TP = 90pip, SL = 30pip) 
+                                     Similarly, if you want to take 1:3 trades then follow these tables. Table 3 is for small and table 4 is 
+                                     for big account holder. As trading R:R increases stages will decrease and profit will become even 
+                                     bigger. In these tables, you will take trades with SL = 30pip and TP = 90pip. 
+                                      
+                          
+                                       Stage         Lot         Profit                                       Loss       Effective R:R 
+                                       1             0.1         90                       = $90               $30        $30 / $90         = 1:3 
+                                       2             0.4         360 + 90            = $450                   $30        $30 / $450       = 1:15 
+                                       3             1.6         1440 + 450       = $1890                     $30        $30 / $1890     = 1:63 
+                                       4             6.4         5760 + 1890     = $7650                      $30        $30 / $7650     = 1:255 
+                                       5             25.6        23040 + 7650   = $30690                      $30        $30 / $30690   = 1:1023 
+                                       6             102.4  92160 + 30690 = $122850                           $30        $30 / $122850 = 1:4095 
+                                                                    Table 4  (1:3 system, TP = 90pip, SL = 30pip) 
+                                                                                                                                                                  th
+                                     Man do you believe, you will earn 0.12 million dollar risking only $30. Just trade 6  stage of 
+                                     above table and go to market to buy your dream car and house. 
+                          
+                          
+                          
+                          
+                          
+                          
+                          
+                        Convert 1:5 Trades in a 1:7775 Trade 
+                                   If you like to trade 1:5, then follow these tables. I made these tables for SL = 30pip and Tp = 150pip. 
+                                   It is little difficult to win this group of 1:5 trades but it has huge profits. 1 group will enough for 
+                                   whole life. LOL 
+                                   In next sections I will tell you an easy strategy to take 1:5 trades with gold (XAUUSD). 
+                                                                                                                                                  
+                                     Stage  Lot             Profit                                 Loss   Effective R:R 
+                                     1          0.01        15                     = $15           $3        $3 / $15       = 1:5 
+                                     2          0.06        90 + 15            = $105              $3        $3 / $105     = 1:35 
+                                     3          0.36        540 + 105        = $645                $3        $3 / $645     = 1:215 
+                                     4          2.16        3240 + 645      = $3885                $3        $3 / $3885   = 1:1295 
+                                     5          12.96  19440 + 3885 = $23325                       $3        $3/ $23325 = 1:7775 
+                                                              Table 5   (1:5 system, TP = 150pip, SL = 30pip) 
+                         
+                                    Stage  Lot             Profit                                     Loss   Effective R:R 
+                                    1           0.1        150                        = $150          $30       $30 / $150       = 1:5 
+                                    2           0.6        900 + 150             = $1050              $30       $30 / $1050     = 1:35 
+                                    3           3.6        5400 + 1050        = $6450                 $30       $30 / $6450     = 1:215 
+                                    4           21.6       32400 + 6450      = $38850                 $30       $30 / $38850   = 1:1295 
+                                    5           129.6  194400 + 38850 = $233250                       $30       $30/ $233250 = 1:7775 
+                                                           Table 6  (1:5 system, TP = 150pip, SL = 30pip) 
+                         
+                                   A huge profit of $233250 risking only $30.  
+                                   How to take 1:5 trades: 
+                                               During initial hours of London market session (8am to 10am EST) the gold (XAUUSD) 
+                                   usually makes big movements of 100-200 pips in either direction. To observe this movement open 
+                                   1 hour gold chart in mt4,5. You can see big movement in most of days during 8am to 10am EST. 
+                                   (Note that default time of mt4,5 is 7 hours ahead of EST). In first hour market moves sharply in 
+                                   certain direction and it creative a very good opportunity to take 1:5 trade. 
+                                   You can judge the movement initially and take 1:5 trade. Place pending orders in both directions 
+                                   will also work. By catching such big moves you can easily and fastly complete rounds of 1:5 system. 
+                                   Be smart and soon you will be a millionaire. I am attaching gold movement example below. 
+                                   Gold is not necessary. There are lot of good forex strategies on youtube to take 1:5 trades. You 
+                                   can use any idea. But I usually trade gold for 1:5.  
+                                                                                                                                                
+                  Useful Tips: 
+                       •   For more profit in less time, you can start 3 to 5 rounds simultaneously. To keep track of rounds I 
+                           just write trades in my notebook. So, I can easily manage 3 to 5 round at a time 
+                       •   Start 3,5 rounds of 1:2 trading in forex pairs. And start 1 round of 1:5 trades in gold. When you 
+                           will start 3,5 round simultaneously you will surely complete at least 1 round in a month. May be 
+                           you will complete 2 rounds. 
+                       •   For trades entry, you can use any forex strategy involving pattern, indicators, price action or 
+                           signals from some experienced guy. Even you can also take random trades without analysis. The 
+                           only important thing is to set your target stage and achieve that stage by winning 5,6 consecutive 
+                           trades. I have shown you my own entry strategies. 
+                       •   A small account holder ($500 to $1000) should trade low risk versions ($3 risk). After winning 2 
+                           tables of low risk, you can start high risk version ($30 risk). 
+                       •   Someone can also design a table according to his own parameters (TP, SL, R:R, Initial lot, Final lot). 
+                           These are quite simple calculations. If you feel difficulty in making table, I can help you. 
+                   
+                  Risk Involved in Strategy 
+                           More than 90% strategies on the internet are just waste of time and wastage of your hardly 
+                           earned money. This is the reason more than 90% traders lose money in forex and blow accounts. 
+                           But this strategy is fully secure and it respect your hardly earned money. Let me show you simple 
+                           calculations. 
+          For suppose you are starting this strategy with $1000 account. You will start with low risk table 
+          ($3 risk). Now, You are trying again and again to win a table. You succeed 51th time. You were 
+          unsuccessful in first 50 tries. 
+          Loss from 50 unsuccessful tries = 3 × 50 = $150 
+          Profit from 51th success = $6k to $20k 
+          In a worst scenario (bad luck), a trader failed 100 times and succeeded 101th time. 
+          Loss from 100 unsuccessful tries = 3 × 100 = $300 
+          Profit from 101th success = $6k to $20k 
+          50 or 100 unsuccessful tries are worst case scenario. On average a trader will won a table in 30 to 
+          40 tries. If you start with $500 to $1000 account and trade with consistency, your success in forex 
+          is guaranteed. Now, think ahead. You have won first table. You have $6k to $20k in your account. 
+          Now you can say, “I am a successful trader. No one can stop me now.” At this stage your success 
+          will become 100% sure. 
+          I am sure that lot of millionaire traders around the world are using this strategy. 
+          Now I want to ask from you. 
+          Is it not the most profitable and low risk strategy in the world? 
+        
+       My own trading plan: 
+              To take entries I don’t sit in front of PC, I just follow signals from a guy with good accuracy. 
+          Initially, I started with $1000 account and followed table 1 (because my account was small and 
+          table 1 risk is only $3). I was trading 4,5 rounds simultaneously to get success faster. After 6 weeks, 
+          I completed first round of table 1 and my account was almost $7000. I keep trading table 1 and at 
+          the end of 9th week I completed another round. At that time my account was about $13000. I was 
+          ready to risk $30 and start trading table 2. Recently I completed high risk table and at the time I 
+          am writing this document my balance is above $70K. I am telling my story for your motivation. 
+          Now my target is $50k - $100k from each table and I never look back. I also recommend you to 
+          first complete 2,3 rounds of low risk tables. After that move to higher risk ($30) and your account 
+          will touch to sky.  
+          Now a days, I am focusing on table 6 (1:5) and trading it with high movements of gold. I am sure I 
+          will complete it in a month. Profit of table 6 is really crazy $233k.  
+          I found a telegram channel which provides forex signals with good accuracy. You can use their 
+          services and easily complete rounds. Set TPs and SLs according to your own system. 
+          https://t.me/Forex_Signal_Fx_Signals_Best 
+          Another telegram guy is also good in accuracy. I also use his signals.  
+          https://t.me/joinchat/_G7mOVCNrNZkNGE1 
+                   The benefit of signals is we don’t need to sit in front of pc (looking at charts) and waiting for 
+                   entries. 
+              
+             Note: 
+                •  I have given you a hen which gives golden egg. Now trade it at your own risk. My responsibility 
+                   was to teach you my idea. 
+                •  Patience and consistency are necessary in all aspects of life. Same applies to this strategy. If you 
+                   fail to complete a round few times, don’t give up. Stick to the strategy and be consistent. For 
+                   suppose if you get success 30th time, you will earn thousands of dollars and loss of 29 times is 
+                   equal to 3×29 = $87. A consistent trader of this strategy will be a millionaire in a year or 2. 
+                •  I am not only a claimer. My data and work speak. Best wishes for your carrier. Thanks 
+              
+              
+              
+             Frequently Asked Questions 
+              
+                   We are increasing lot size in each stage, but still the loss is $3. How? 
+                   This is overall loss. In general  
+                               th            th
+                   Overall Loss at 7  stage = Loss of 7  stage trade - Sum of profits of first 6 trades  
+                   Let’s calculate loss of 5th stage in table 1. 
+                   Overall loss of 5th stage =Sum of profits of first 4 stages - loss of 5th stage = $240 - $243 = -$3 
+                   So, profit and loss both are overall (gross). 
+                   Market moves slow. A single trade will take long time to hit TP or SL. How can I speed 
+                   up the strategy and make sure to win atleast 1 table in a month? 
+                   I have very simple solution for this. To speed up the strategy trade multiple copies of a table 
+                   simultaneously. For example 
+                                  st
+                   Open first stage of 1  table in EURUSD. 
+                   Open first stage of 2nd table in GBPUSD. 
+                   Open first stage of 3rd table in AUDUSD. 
+                   When you are trading multiple copies of a table write down your trades to notebook to keep 
+                   record. This way you will identify which trade belongs to which table. 

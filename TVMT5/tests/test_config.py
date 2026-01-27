@@ -1,7 +1,5 @@
 """Tests for configuration settings module."""
 
-import os
-
 import pytest
 
 

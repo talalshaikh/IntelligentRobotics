@@ -1,0 +1,128 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import SectionHeading from '../../components/SectionHeading.astro';
+
+const posts = [
+  {
+    title: 'The Future of Retail Branding in the UAE',
+    excerpt: 'Exploring emerging trends in retail branding and how businesses can stay ahead of the curve in the competitive UAE market.',
+    date: '2024-01-15',
+    category: 'Industry Insights',
+    image: '/images/blog/retail-branding.jpg',
+    href: '/blog/future-of-retail-branding'
+  },
+  {
+    title: 'Exhibition Stand Design: What Makes Visitors Stop',
+    excerpt: 'Key principles for creating exhibition stands that attract attention and engage visitors effectively.',
+    date: '2024-01-08',
+    category: 'Tips & Guides',
+    image: '/images/blog/exhibition-design.jpg',
+    href: '/blog/exhibition-stand-design'
+  },
+  {
+    title: 'Behind the Scenes: Dubai 30x30 Campaign',
+    excerpt: 'A look at how we executed the city-wide Dubai 30x30 fitness campaign across multiple touchpoints.',
+    date: '2024-01-02',
+    category: 'Case Study',
+    image: '/images/blog/dubai-30x30-bts.jpg',
+    href: '/blog/dubai-30x30-case-study'
+  }
+];
+
+function formatDate(dateString: string) {
+  return new Date(dateString).toLocaleDateString('en-US', {
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric'
+  });
+}
+---
+
+<Layout
+  title="Blog | Stream Advertising"
+  description="Insights, trends, and behind-the-scenes stories from Stream Advertising - your branding and production partner in Dubai."
+>
+  <!-- Hero Section -->
+  <section class="section bg-charcoal text-white">
+    <div class="container">
+      <div class="max-w-4xl">
+        <p class="text-electric text-sm font-medium uppercase tracking-wider mb-4 fade-in">
+          Our Blog
+        </p>
+        <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 fade-in stagger-1">
+          Insights & <span class="text-electric">Stories</span>
+        </h1>
+        <p class="text-xl text-gray-400 fade-in stagger-2">
+          Industry trends, project highlights, and expert perspectives from our team.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Blog Posts -->
+  <section class="section">
+    <div class="container">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        {posts.map((post, i) => (
+          <article class={`card group fade-in stagger-${i + 1}`}>
+            <a href={post.href} class="block">
+              <!-- Image -->
+              <div class="aspect-[16/9] overflow-hidden">
+                <div class="w-full h-full bg-gray-200 flex items-center justify-center text-gray-400 group-hover:scale-105 transition-transform duration-500">
+                  [Blog Image]
+                </div>
+              </div>
+
+              <!-- Content -->
+              <div class="p-6">
+                <div class="flex items-center gap-4 text-sm text-gray-500 mb-3">
+                  <span class="text-electric font-medium">{post.category}</span>
+                  <span>•</span>
+                  <time datetime={post.date}>{formatDate(post.date)}</time>
+                </div>
+
+                <h2 class="text-xl font-semibold mb-3 group-hover:text-electric transition-colors">
+                  {post.title}
+                </h2>
+
+                <p class="text-gray-600 mb-4">{post.excerpt}</p>
+
+                <span class="inline-flex items-center gap-2 text-sm font-medium text-electric">
+                  Read More
+                  <svg class="w-4 h-4 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+                  </svg>
+                </span>
+              </div>
+            </a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Newsletter Section -->
+  <section class="section bg-gray-100">
+    <div class="container">
+      <div class="max-w-2xl mx-auto text-center">
+        <h2 class="text-3xl font-bold mb-4 fade-in">Stay Updated</h2>
+        <p class="text-gray-600 mb-8 fade-in stagger-1">
+          Subscribe to our newsletter for the latest industry insights and company news.
+        </p>
+        <form class="flex flex-col sm:flex-row gap-4 fade-in stagger-2" name="newsletter" method="POST" data-netlify="true">
+          <input type="hidden" name="form-name" value="newsletter" />
+          <input
+            type="email"
+            name="email"
+            required
+            placeholder="Enter your email"
+            class="flex-1 px-4 py-3 border border-gray-300 focus:border-electric focus:outline-none"
+          />
+          <button type="submit" class="btn btn-primary">
+            Subscribe
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+</Layout>

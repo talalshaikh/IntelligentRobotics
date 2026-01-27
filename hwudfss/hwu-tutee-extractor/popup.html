@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      width: 380px;
+      padding: 0;
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-size: 13px;
+    }
+
+    /* Header */
+    .header {
+      background: linear-gradient(135deg, #0066cc, #004499);
+      color: white;
+      padding: 12px 15px;
+    }
+    .header h1 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 600;
+    }
+    .header .subtitle {
+      font-size: 11px;
+      opacity: 0.8;
+      margin-top: 2px;
+    }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      border-bottom: 1px solid #ddd;
+      background: #f8f9fa;
+    }
+    .tab {
+      flex: 1;
+      padding: 10px;
+      text-align: center;
+      cursor: pointer;
+      border: none;
+      background: none;
+      font-size: 13px;
+      color: #666;
+      border-bottom: 2px solid transparent;
+      transition: all 0.2s;
+    }
+    .tab:hover {
+      background: #eee;
+    }
+    .tab.active {
+      color: #0066cc;
+      border-bottom-color: #0066cc;
+      font-weight: 500;
+    }
+
+    /* Tab Content */
+    .tab-content {
+      display: none;
+      padding: 15px;
+    }
+    .tab-content.active {
+      display: block;
+    }
+
+    /* Selection Info */
+    .selection-info {
+      background: #e3f2fd;
+      padding: 10px 12px;
+      border-radius: 6px;
+      margin-bottom: 12px;
+      font-size: 12px;
+    }
+    .selection-info strong {
+      color: #0066cc;
+    }
+
+    /* Buttons */
+    .btn {
+      padding: 10px 16px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 500;
+      transition: all 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-primary {
+      background: #0066cc;
+      color: white;
+      width: 100%;
+      justify-content: center;
+    }
+    .btn-primary:hover {
+      background: #0052a3;
+    }
+    .btn-secondary {
+      background: #e0e0e0;
+      color: #333;
+    }
+    .btn-secondary:hover {
+      background: #d0d0d0;
+    }
+    .btn-success {
+      background: #28a745;
+      color: white;
+    }
+    .btn-success:hover {
+      background: #218838;
+    }
+    .btn-danger {
+      background: #dc3545;
+      color: white;
+    }
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    /* Form Elements */
+    label {
+      display: block;
+      font-size: 12px;
+      color: #555;
+      margin-bottom: 4px;
+      font-weight: 500;
+    }
+    select, input[type="text"], textarea {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid #ddd;
+      border-radius: 5px;
+      font-size: 13px;
+      margin-bottom: 12px;
+    }
+    select:focus, input:focus, textarea:focus {
+      outline: none;
+      border-color: #0066cc;
+      box-shadow: 0 0 0 2px rgba(0, 102, 204, 0.1);
+    }
+    textarea {
+      min-height: 120px;
+      resize: vertical;
+      font-family: inherit;
+    }
+
+    /* Placeholders help */
+    .placeholders-help {
+      background: #f8f9fa;
+      border: 1px solid #e9ecef;
+      border-radius: 5px;
+      padding: 10px;
+      margin-bottom: 12px;
+      font-size: 11px;
+    }
+    .placeholders-help summary {
+      cursor: pointer;
+      font-weight: 500;
+      color: #555;
+    }
+    .placeholders-help code {
+      background: #fff;
+      padding: 1px 4px;
+      border-radius: 3px;
+      border: 1px solid #ddd;
+      font-size: 11px;
+    }
+    .placeholder-list {
+      margin-top: 8px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+    }
+    .placeholder-item {
+      cursor: pointer;
+      padding: 2px 4px;
+      border-radius: 3px;
+    }
+    .placeholder-item:hover {
+      background: #e3f2fd;
+    }
+
+    /* Template management */
+    .template-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .template-row select {
+      flex: 1;
+      margin-bottom: 0;
+    }
+    .template-row .btn {
+      padding: 8px 12px;
+      white-space: nowrap;
+    }
+
+    /* Email Queue */
+    .email-queue {
+      background: #f8f9fa;
+      border-radius: 6px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+    .queue-progress {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+    .queue-progress .current {
+      font-weight: 600;
+      color: #0066cc;
+    }
+    .progress-bar {
+      height: 6px;
+      background: #e0e0e0;
+      border-radius: 3px;
+      overflow: hidden;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      background: #0066cc;
+      transition: width 0.3s;
+    }
+    .queue-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .queue-actions .btn {
+      flex: 1;
+      justify-content: center;
+    }
+
+    /* Current student preview */
+    .current-student {
+      background: white;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      padding: 10px;
+      margin-top: 12px;
+    }
+    .current-student h4 {
+      margin: 0 0 6px 0;
+      font-size: 13px;
+      color: #333;
+    }
+    .current-student p {
+      margin: 0;
+      font-size: 12px;
+      color: #666;
+    }
+
+    /* Status */
+    .status {
+      padding: 10px;
+      border-radius: 5px;
+      margin-top: 12px;
+      font-size: 12px;
+    }
+    .status.success {
+      background: #d4edda;
+      color: #155724;
+    }
+    .status.error {
+      background: #f8d7da;
+      color: #721c24;
+    }
+    .status.info {
+      background: #cce5ff;
+      color: #004085;
+    }
+
+    /* Hidden */
+    .hidden {
+      display: none !important;
+    }
+
+    /* Save template modal */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0,0,0,0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+    }
+    .modal {
+      background: white;
+      border-radius: 8px;
+      padding: 20px;
+      width: 90%;
+      max-width: 300px;
+    }
+    .modal h3 {
+      margin: 0 0 15px 0;
+      font-size: 15px;
+    }
+    .modal-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 15px;
+    }
+    .modal-actions .btn {
+      flex: 1;
+      justify-content: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>HWU Tutee Manager</h1>
+    <div class="subtitle">Manage and communicate with your tutees</div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" data-tab="email">Email</button>
+    <button class="tab" data-tab="export">Export</button>
+    <button class="tab" data-tab="templates">Templates</button>
+  </div>
+
+  <!-- Email Tab -->
+  <div class="tab-content active" id="tab-email">
+    <div class="selection-info">
+      <strong id="email-selected-count">0</strong> students selected on page.
+      <span id="no-selection-hint">Select students using the checkboxes on the page.</span>
+    </div>
+
+    <div id="email-composer">
+      <div class="template-row">
+        <select id="template-select">
+          <option value="">-- Select a template --</option>
+          <option value="meeting">Meeting Reminder</option>
+          <option value="checkin">Academic Check-in</option>
+          <option value="custom">Custom Message</option>
+        </select>
+      </div>
+
+      <label for="email-subject">Subject</label>
+      <input type="text" id="email-subject" placeholder="Enter email subject...">
+
+      <label for="email-body">Message</label>
+      <textarea id="email-body" placeholder="Enter your message..."></textarea>
+
+      <details class="placeholders-help">
+        <summary>Available placeholders (click to insert)</summary>
+        <div class="placeholder-list">
+          <span class="placeholder-item" data-placeholder="{first_name}"><code>{first_name}</code></span>
+          <span class="placeholder-item" data-placeholder="{full_name}"><code>{full_name}</code></span>
+          <span class="placeholder-item" data-placeholder="{student_id}"><code>{student_id}</code></span>
+          <span class="placeholder-item" data-placeholder="{email}"><code>{email}</code></span>
+          <span class="placeholder-item" data-placeholder="{programme}"><code>{programme}</code></span>
+          <span class="placeholder-item" data-placeholder="{year}"><code>{year}</code></span>
+        </div>
+      </details>
+
+      <button class="btn btn-primary" id="start-email-btn" disabled>
+        Start Emailing Selected Students
+      </button>
+    </div>
+
+    <!-- Email Queue (hidden by default) -->
+    <div id="email-queue" class="hidden">
+      <div class="email-queue">
+        <div class="queue-progress">
+          <span>Progress: <span class="current" id="queue-current">1</span> of <span id="queue-total">0</span></span>
+          <span id="queue-status">Sending...</span>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-bar-fill" id="queue-progress-fill" style="width: 0%"></div>
+        </div>
+
+        <div class="current-student">
+          <h4 id="current-student-name">Student Name</h4>
+          <p id="current-student-info">Programme - Year X</p>
+        </div>
+
+        <div class="queue-actions">
+          <button class="btn btn-success" id="next-email-btn">Email Opened - Next</button>
+          <button class="btn btn-secondary" id="skip-email-btn">Skip</button>
+        </div>
+      </div>
+
+      <button class="btn btn-danger" id="cancel-queue-btn" style="width: 100%; margin-top: 8px;">
+        Cancel
+      </button>
+    </div>
+
+    <div id="email-status" class="status hidden"></div>
+  </div>
+
+  <!-- Export Tab -->
+  <div class="tab-content" id="tab-export">
+    <div class="selection-info">
+      Export <strong id="export-selected-count">0</strong> selected students or all students.
+    </div>
+
+    <button class="btn btn-primary" id="export-selected-btn" style="margin-bottom: 8px;">
+      Export Selected to CSV
+    </button>
+    <button class="btn btn-secondary" id="export-all-btn" style="width: 100%;">
+      Export All Students to CSV
+    </button>
+
+    <div id="export-status" class="status hidden"></div>
+  </div>
+
+  <!-- Templates Tab -->
+  <div class="tab-content" id="tab-templates">
+    <label for="saved-templates">Saved Templates</label>
+    <select id="saved-templates" size="5" style="min-height: 100px;">
+    </select>
+
+    <div style="display: flex; gap: 8px; margin-top: 12px;">
+      <button class="btn btn-secondary" id="load-template-btn" style="flex: 1;">Load</button>
+      <button class="btn btn-danger" id="delete-template-btn" style="flex: 1;">Delete</button>
+    </div>
+
+    <hr style="margin: 15px 0; border: none; border-top: 1px solid #ddd;">
+
+    <label>Save Current Message as Template</label>
+    <div style="display: flex; gap: 8px;">
+      <input type="text" id="new-template-name" placeholder="Template name..." style="flex: 1; margin-bottom: 0;">
+      <button class="btn btn-primary" id="save-template-btn">Save</button>
+    </div>
+
+    <div id="template-status" class="status hidden"></div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

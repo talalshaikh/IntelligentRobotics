@@ -1,0 +1,189 @@
+---
+import Layout from '../layouts/Layout.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import ServiceCard from '../components/ServiceCard.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import StatCard from '../components/StatCard.astro';
+import ClientLogos from '../components/ClientLogos.astro';
+
+const services = [
+  {
+    title: 'Printing',
+    description: 'Large format, offset, and digital printing solutions for every need.',
+    icon: '🖨️',
+    href: '/services#printing'
+  },
+  {
+    title: 'Branding',
+    description: 'Mall, wall, retail, and outdoor branding that makes an impact.',
+    icon: '✨',
+    href: '/services#branding'
+  },
+  {
+    title: 'Events & Exhibitions',
+    description: 'Stunning exhibition stands and event activations.',
+    icon: '🎪',
+    href: '/services#events'
+  },
+  {
+    title: 'Design',
+    description: 'Creative strategy and visual identity that tells your story.',
+    icon: '🎨',
+    href: '/services#design'
+  },
+  {
+    title: 'Fabrication',
+    description: '3D signage and custom builds crafted with precision.',
+    icon: '🔧',
+    href: '/services#fabrication'
+  },
+  {
+    title: 'Digital',
+    description: 'Digital screens and interactive installations.',
+    icon: '📱',
+    href: '/services#digital'
+  }
+];
+
+const featuredProjects = [
+  {
+    title: 'Nike Beacon Store Activation',
+    client: 'Nike',
+    image: '/images/projects/nike-beacon.jpg',
+    tags: ['Branding', 'Fabrication'],
+    href: '/projects/nike-beacon'
+  },
+  {
+    title: 'Dubai 30x30 Campaign',
+    client: 'Dubai Government',
+    image: '/images/projects/dubai-30x30.jpg',
+    tags: ['Events', 'Printing'],
+    href: '/projects/dubai-30x30'
+  },
+  {
+    title: 'Art of Guitar Showroom',
+    client: 'Art of Guitar',
+    image: '/images/projects/art-of-guitar.jpg',
+    tags: ['Design', 'Fabrication'],
+    href: '/projects/art-of-guitar'
+  }
+];
+
+const stats = [
+  { value: '25+', label: 'Years Experience' },
+  { value: '500+', label: 'Clients Served' },
+  { value: '75K+', label: 'Sqft Facility' },
+  { value: '∞', label: 'Possibilities' }
+];
+---
+
+<Layout title="Stream Advertising | Branding & Production Agency Dubai">
+  <!-- Hero Section -->
+  <section class="relative min-h-[90vh] flex items-center bg-charcoal text-white overflow-hidden">
+    <!-- Background Pattern -->
+    <div class="absolute inset-0 opacity-10">
+      <div class="absolute top-0 left-0 w-96 h-96 bg-electric rounded-full blur-3xl -translate-x-1/2 -translate-y-1/2"></div>
+      <div class="absolute bottom-0 right-0 w-96 h-96 bg-electric rounded-full blur-3xl translate-x-1/2 translate-y-1/2"></div>
+    </div>
+
+    <div class="container relative z-10">
+      <div class="max-w-4xl">
+        <p class="text-electric text-sm font-medium uppercase tracking-wider mb-4 fade-in">
+          Est. 1998 — Dubai, UAE
+        </p>
+        <h1 class="text-4xl md:text-6xl lg:text-7xl font-bold mb-6 fade-in stagger-1">
+          The Branding & Production Agency for the Middle East's
+          <span class="text-electric">Most Exciting</span> Companies
+        </h1>
+        <p class="text-xl text-gray-400 mb-8 max-w-2xl fade-in stagger-2">
+          From concept to execution, we bring brands to life through printing, branding, events, design, fabrication, and digital solutions.
+        </p>
+        <div class="flex flex-wrap gap-4 fade-in stagger-3">
+          <a href="/projects" class="btn btn-primary">
+            View Our Work
+          </a>
+          <a href="/contact" class="btn btn-outline border-white text-white hover:bg-white hover:text-charcoal">
+            Start a Project
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats Section -->
+  <section class="bg-off-white py-16 border-b border-gray-200">
+    <div class="container">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+        {stats.map((stat, i) => (
+          <div class={`fade-in stagger-${i + 1}`}>
+            <StatCard value={stat.value} label={stat.label} />
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Services Section -->
+  <section class="section">
+    <div class="container">
+      <SectionHeading
+        subtitle="What We Do"
+        title="Comprehensive Branding & Production Services"
+        description="End-to-end solutions that transform your vision into reality."
+      />
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {services.map((service, i) => (
+          <div class={`fade-in stagger-${(i % 6) + 1}`}>
+            <ServiceCard {...service} />
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Projects Section -->
+  <section class="section bg-gray-100">
+    <div class="container">
+      <SectionHeading
+        subtitle="Our Work"
+        title="Featured Projects"
+        description="A selection of our recent work for leading brands."
+      />
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        {featuredProjects.map((project, i) => (
+          <div class={`fade-in stagger-${i + 1}`}>
+            <ProjectCard {...project} />
+          </div>
+        ))}
+      </div>
+
+      <div class="text-center mt-12">
+        <a href="/projects" class="btn btn-secondary">
+          View All Projects
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Client Logos -->
+  <ClientLogos />
+
+  <!-- CTA Section -->
+  <section class="section bg-charcoal text-white">
+    <div class="container text-center">
+      <div class="max-w-3xl mx-auto">
+        <h2 class="text-3xl md:text-5xl font-bold mb-6 fade-in">
+          Ready to bring your <span class="text-electric">vision</span> to life?
+        </h2>
+        <p class="text-xl text-gray-400 mb-8 fade-in stagger-1">
+          Let's discuss your next project and create something extraordinary together.
+        </p>
+        <a href="/contact" class="btn btn-primary fade-in stagger-2">
+          Get in Touch
+        </a>
+      </div>
+    </div>
+  </section>
+</Layout>

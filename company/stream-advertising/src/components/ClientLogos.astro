@@ -1,0 +1,29 @@
+---
+// Placeholder for client logos - replace with actual logo paths
+const clients = [
+  { name: 'Nike', logo: '/images/clients/nike.svg' },
+  { name: 'Meraas', logo: '/images/clients/meraas.svg' },
+  { name: 'Emaar', logo: '/images/clients/emaar.svg' },
+  { name: 'GMG', logo: '/images/clients/gmg.svg' },
+  { name: 'Masdar', logo: '/images/clients/masdar.svg' },
+  { name: 'Sun and Sand Sports', logo: '/images/clients/sss.svg' },
+];
+---
+
+<section class="section bg-white">
+  <div class="container">
+    <p class="text-center text-sm uppercase tracking-wider text-gray-500 mb-8">
+      Trusted by industry leaders
+    </p>
+    <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-8 items-center">
+      {clients.map(client => (
+        <div class="flex items-center justify-center p-4 grayscale hover:grayscale-0 opacity-60 hover:opacity-100 transition-all">
+          <!-- Replace with actual logo images -->
+          <div class="h-12 flex items-center justify-center text-gray-400 font-semibold">
+            {client.name}
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

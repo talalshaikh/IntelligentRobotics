@@ -1,0 +1,46 @@
+---
+interface Props {
+  title: string;
+  client: string;
+  image: string;
+  tags: string[];
+  href?: string;
+}
+
+const { title, client, image, tags, href = '#' } = Astro.props;
+---
+
+<article class="group cursor-pointer" data-tags={tags.join(',')}>
+  <a href={href} class="block">
+    <!-- Image Container -->
+    <div class="relative overflow-hidden aspect-[4/3] mb-4">
+      <img
+        src={image}
+        alt={title}
+        class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500"
+        loading="lazy"
+      />
+      <!-- Overlay -->
+      <div class="absolute inset-0 bg-charcoal/0 group-hover:bg-charcoal/40 transition-colors duration-300 flex items-center justify-center">
+        <span class="opacity-0 group-hover:opacity-100 transition-opacity duration-300 text-white font-medium">
+          View Project
+        </span>
+      </div>
+    </div>
+
+    <!-- Content -->
+    <div>
+      <p class="text-sm text-electric font-medium mb-1">{client}</p>
+      <h3 class="text-lg font-semibold mb-2 group-hover:text-electric transition-colors">
+        {title}
+      </h3>
+      <div class="flex flex-wrap gap-2">
+        {tags.map(tag => (
+          <span class="text-xs px-2 py-1 bg-gray-100 text-gray-600">
+            {tag}
+          </span>
+        ))}
+      </div>
+    </div>
+  </a>
+</article>

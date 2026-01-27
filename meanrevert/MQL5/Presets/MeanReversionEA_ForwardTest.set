@@ -1,0 +1,64 @@
+; MeanReversionEA - Forward Test Parameters
+; Selected from optimization: 2024.12.30 - 2025.01.11
+; Training Performance: $804, PF=8.07, DD=2.24%, 7 trades
+;
+; Selection Criteria: PF > 1.5, DD < 5%, Trades >= 5
+
+; === OPTIMIZED PARAMETERS ===
+InpBBPeriod=15
+InpBBDeviation=1.75
+InpRSIPeriod=21
+InpRSIOversold=30
+InpRSIOverbought=60
+InpADXPeriod=18
+InpADXThreshold=40
+InpRiskRewardRatio=1.50
+InpATRPeriod=18
+InpATRMultiplier=1.50
+InpEMAPeriod=200
+
+; === FIXED RISK PARAMETERS ===
+InpRiskPercent=1.0
+InpMaxPositions=4
+InpMaxPosPerSymbol=1
+InpMaxDailyLossPct=3.0
+InpMaxSpreadPoints=20
+
+; === SESSION FILTER ===
+InpUseLondonSession=true
+InpUseNewYorkSession=true
+InpLondonStartHour=6
+InpLondonEndHour=18
+InpNewYorkStartHour=11
+InpNewYorkEndHour=23
+InpGMTOffset=0
+
+; === TRADE SETTINGS ===
+InpMagicNumber=123456
+InpSlippage=10
+InpTradeComment=MeanRevEA
+InpCloseOnFriday=true
+InpFridayCloseHour=20
+
+; === REGIME FILTER (DISABLED) ===
+InpUseRegimeFilter=false
+InpATRBaselinePeriod=100
+InpATRHighMultiplier=1.5
+InpATRLowMultiplier=0.5
+
+; === DRIFT DETECTION (DISABLED) ===
+InpUseDriftDetection=false
+InpDriftDDMultiplier=1.5
+InpDriftWRThreshold=0.8
+InpDriftPFThreshold=1.0
+InpDriftRollingTrades=15
+
+; === BASELINE FROM TRAINING ===
+InpBaselineMaxDD=2.24
+InpBaselineWinRate=85.7
+InpBaselinePF=8.07
+
+; === DEBUG ===
+InpDebugMode=false
+InpLogTrades=true
+InpShowDashboard=true

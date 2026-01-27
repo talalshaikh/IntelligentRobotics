@@ -1,0 +1,63 @@
+; MeanReversionEA - Optimization Preset
+; Use this in Strategy Tester for walk-forward optimization
+;
+; Format: Parameter=Value||Start||Step||Stop||Optimize(Y/N)
+
+; === OPTIMIZE THESE ===
+InpBBPeriod=20||15||5||30||Y
+InpBBDeviation=2.0||1.5||0.25||2.5||Y
+InpRSIPeriod=14||7||7||21||Y
+InpRSIOversold=30||25||5||40||Y
+InpRSIOverbought=70||60||5||75||Y
+InpADXPeriod=14||10||4||18||Y
+InpADXThreshold=30||20||5||40||Y
+InpATRPeriod=14||10||4||18||Y
+InpATRMultiplier=2.0||1.5||0.25||3.0||Y
+InpRiskRewardRatio=2.0||1.5||0.25||3.0||Y
+
+; === KEEP FIXED ===
+InpRiskPercent=1.0||0||0||0||N
+InpMaxPositions=4||0||0||0||N
+InpMaxPosPerSymbol=1||0||0||0||N
+InpMaxDailyLossPct=3.0||0||0||0||N
+InpMaxSpreadPoints=20||0||0||0||N
+InpEMAPeriod=200||0||0||0||N
+
+; === SESSION FILTER (FIXED) ===
+InpUseLondonSession=true||0||0||0||N
+InpUseNewYorkSession=true||0||0||0||N
+InpLondonStartHour=6||0||0||0||N
+InpLondonEndHour=18||0||0||0||N
+InpNewYorkStartHour=11||0||0||0||N
+InpNewYorkEndHour=23||0||0||0||N
+InpGMTOffset=0||0||0||0||N
+
+; === TRADE SETTINGS (FIXED) ===
+InpMagicNumber=123456||0||0||0||N
+InpSlippage=10||0||0||0||N
+InpTradeComment=MeanRevEA||0||0||0||N
+InpCloseOnFriday=true||0||0||0||N
+InpFridayCloseHour=20||0||0||0||N
+
+; === REGIME FILTER (FIXED - DISABLED) ===
+InpUseRegimeFilter=false||0||0||0||N
+InpATRBaselinePeriod=100||0||0||0||N
+InpATRHighMultiplier=1.5||0||0||0||N
+InpATRLowMultiplier=0.5||0||0||0||N
+
+; === DRIFT DETECTION (FIXED - DISABLED) ===
+InpUseDriftDetection=false||0||0||0||N
+InpDriftDDMultiplier=1.5||0||0||0||N
+InpDriftWRThreshold=0.8||0||0||0||N
+InpDriftPFThreshold=1.0||0||0||0||N
+InpDriftRollingTrades=15||0||0||0||N
+
+; === BASELINE METRICS (FIXED) ===
+InpBaselineMaxDD=10.0||0||0||0||N
+InpBaselineWinRate=45.0||0||0||0||N
+InpBaselinePF=1.5||0||0||0||N
+
+; === DEBUG (FIXED) ===
+InpDebugMode=false||0||0||0||N
+InpLogTrades=true||0||0||0||N
+InpShowDashboard=false||0||0||0||N

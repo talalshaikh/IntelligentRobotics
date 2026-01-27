@@ -1,0 +1,164 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import SectionHeading from '../../components/SectionHeading.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+
+const filters = ['All', 'Printing', 'Branding', 'Events', 'Design', 'Fabrication', 'Digital'];
+
+const projects = [
+  {
+    title: 'Nike Beacon Store Activation',
+    client: 'Nike',
+    image: '/images/projects/nike-beacon.jpg',
+    tags: ['Branding', 'Fabrication'],
+    href: '/projects/nike-beacon'
+  },
+  {
+    title: 'Dubai 30x30 Campaign',
+    client: 'Dubai Government',
+    image: '/images/projects/dubai-30x30.jpg',
+    tags: ['Events', 'Printing'],
+    href: '/projects/dubai-30x30'
+  },
+  {
+    title: 'Art of Guitar Showroom',
+    client: 'Art of Guitar',
+    image: '/images/projects/art-of-guitar.jpg',
+    tags: ['Design', 'Fabrication'],
+    href: '/projects/art-of-guitar'
+  },
+  {
+    title: 'Meraas Mall Branding',
+    client: 'Meraas',
+    image: '/images/projects/meraas-mall.jpg',
+    tags: ['Branding', 'Fabrication'],
+    href: '/projects/meraas-mall'
+  },
+  {
+    title: 'Sun & Sand Sports Retail',
+    client: 'GMG',
+    image: '/images/projects/sss-retail.jpg',
+    tags: ['Branding', 'Printing'],
+    href: '/projects/sss-retail'
+  },
+  {
+    title: 'Emaar Exhibition Stand',
+    client: 'Emaar',
+    image: '/images/projects/emaar-exhibition.jpg',
+    tags: ['Events', 'Design'],
+    href: '/projects/emaar-exhibition'
+  },
+  {
+    title: 'Digital Signage Network',
+    client: 'Masdar',
+    image: '/images/projects/masdar-digital.jpg',
+    tags: ['Digital'],
+    href: '/projects/masdar-digital'
+  },
+  {
+    title: 'Retail Fixtures Collection',
+    client: 'Various',
+    image: '/images/projects/retail-fixtures.jpg',
+    tags: ['Fabrication', 'Design'],
+    href: '/projects/retail-fixtures'
+  }
+];
+---
+
+<Layout
+  title="Our Projects | Stream Advertising"
+  description="Explore our portfolio of branding, printing, events, and fabrication projects for leading brands in the Middle East."
+>
+  <!-- Hero Section -->
+  <section class="section bg-charcoal text-white">
+    <div class="container">
+      <div class="max-w-4xl">
+        <p class="text-electric text-sm font-medium uppercase tracking-wider mb-4 fade-in">
+          Our Portfolio
+        </p>
+        <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 fade-in stagger-1">
+          Work That <span class="text-electric">Speaks</span>
+        </h1>
+        <p class="text-xl text-gray-400 fade-in stagger-2">
+          A showcase of our projects for the Middle East's most exciting brands.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Filter & Projects -->
+  <section class="section">
+    <div class="container">
+      <!-- Filter Tabs -->
+      <div class="flex flex-wrap justify-center gap-4 mb-12">
+        {filters.map((filter, i) => (
+          <button
+            class={`filter-btn px-6 py-2 text-sm font-medium uppercase tracking-wider transition-colors ${
+              filter === 'All'
+                ? 'bg-charcoal text-white'
+                : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
+            }`}
+            data-filter={filter.toLowerCase()}
+          >
+            {filter}
+          </button>
+        ))}
+      </div>
+
+      <!-- Projects Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="projects-grid">
+        {projects.map((project, i) => (
+          <div class={`project-item fade-in stagger-${(i % 6) + 1}`} data-tags={project.tags.map(t => t.toLowerCase()).join(',')}>
+            <ProjectCard {...project} />
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="section bg-gray-100">
+    <div class="container text-center">
+      <div class="max-w-3xl mx-auto">
+        <h2 class="text-3xl md:text-4xl font-bold mb-6 fade-in">
+          Want to see your brand here?
+        </h2>
+        <p class="text-xl text-gray-600 mb-8 fade-in stagger-1">
+          Let's create something remarkable together.
+        </p>
+        <a href="/contact" class="btn btn-primary fade-in stagger-2">
+          Start Your Project
+        </a>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<script>
+  const filterButtons = document.querySelectorAll('.filter-btn');
+  const projectItems = document.querySelectorAll('.project-item');
+
+  filterButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const filter = btn.dataset.filter;
+
+      // Update button styles
+      filterButtons.forEach(b => {
+        b.classList.remove('bg-charcoal', 'text-white');
+        b.classList.add('bg-gray-100', 'text-gray-600');
+      });
+      btn.classList.remove('bg-gray-100', 'text-gray-600');
+      btn.classList.add('bg-charcoal', 'text-white');
+
+      // Filter projects
+      projectItems.forEach(item => {
+        const tags = item.dataset.tags || '';
+        if (filter === 'all' || tags.includes(filter)) {
+          item.style.display = 'block';
+        } else {
+          item.style.display = 'none';
+        }
+      });
+    });
+  });
+</script>

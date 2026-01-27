@@ -1,0 +1,114 @@
+---
+const navLinks = [
+  { href: '/', label: 'Home' },
+  { href: '/about', label: 'About' },
+  { href: '/services', label: 'Services' },
+  { href: '/projects', label: 'Projects' },
+  { href: '/blog', label: 'Blog' },
+  { href: '/contact', label: 'Contact' },
+];
+
+const currentPath = Astro.url.pathname;
+---
+
+<header class="fixed top-0 left-0 right-0 z-50 bg-off-white/95 backdrop-blur-sm border-b border-gray-200">
+  <div class="container">
+    <nav class="flex items-center justify-between h-20">
+      <!-- Logo -->
+      <a href="/" class="flex items-center">
+        <span class="text-2xl font-bold text-charcoal">
+          STREAM<span class="text-electric">.</span>
+        </span>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <ul class="hidden md:flex items-center gap-8">
+        {navLinks.map(link => (
+          <li>
+            <a
+              href={link.href}
+              class:list={[
+                "text-sm font-medium uppercase tracking-wider transition-colors hover:text-electric",
+                currentPath === link.href ? "text-electric" : "text-charcoal"
+              ]}
+            >
+              {link.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+
+      <!-- CTA Button -->
+      <a href="/contact" class="hidden md:inline-flex btn btn-primary">
+        Get in Touch
+      </a>
+
+      <!-- Mobile Menu Button -->
+      <button
+        id="mobile-menu-btn"
+        class="md:hidden flex flex-col gap-1.5 p-2"
+        aria-label="Toggle menu"
+      >
+        <span class="w-6 h-0.5 bg-charcoal transition-all" id="bar1"></span>
+        <span class="w-6 h-0.5 bg-charcoal transition-all" id="bar2"></span>
+        <span class="w-6 h-0.5 bg-charcoal transition-all" id="bar3"></span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Mobile Menu -->
+  <div
+    id="mobile-menu"
+    class="md:hidden fixed inset-0 top-20 bg-off-white z-40 transform translate-x-full transition-transform duration-300"
+  >
+    <ul class="flex flex-col items-center justify-center h-full gap-8">
+      {navLinks.map(link => (
+        <li>
+          <a
+            href={link.href}
+            class:list={[
+              "text-2xl font-medium uppercase tracking-wider transition-colors hover:text-electric",
+              currentPath === link.href ? "text-electric" : "text-charcoal"
+            ]}
+          >
+            {link.label}
+          </a>
+        </li>
+      ))}
+      <li class="mt-4">
+        <a href="/contact" class="btn btn-primary">
+          Get in Touch
+        </a>
+      </li>
+    </ul>
+  </div>
+</header>
+
+<!-- Spacer for fixed header -->
+<div class="h-20"></div>
+
+<script>
+  const menuBtn = document.getElementById('mobile-menu-btn');
+  const mobileMenu = document.getElementById('mobile-menu');
+  const bar1 = document.getElementById('bar1');
+  const bar2 = document.getElementById('bar2');
+  const bar3 = document.getElementById('bar3');
+
+  let isOpen = false;
+
+  menuBtn?.addEventListener('click', () => {
+    isOpen = !isOpen;
+
+    if (isOpen) {
+      mobileMenu?.classList.remove('translate-x-full');
+      bar1?.classList.add('rotate-45', 'translate-y-2');
+      bar2?.classList.add('opacity-0');
+      bar3?.classList.add('-rotate-45', '-translate-y-2');
+    } else {
+      mobileMenu?.classList.add('translate-x-full');
+      bar1?.classList.remove('rotate-45', 'translate-y-2');
+      bar2?.classList.remove('opacity-0');
+      bar3?.classList.remove('-rotate-45', '-translate-y-2');
+    }
+  });
+</script>

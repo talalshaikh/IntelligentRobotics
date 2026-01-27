@@ -1,0 +1,25 @@
+{
+  "manifest_version": 2,
+  "name": "HWU Tutee Manager",
+  "version": "2.0",
+  "description": "Extract student data and send personalized emails to tutees from HWU Faculty Self-Service",
+  "permissions": [
+    "activeTab",
+    "downloads",
+    "storage"
+  ],
+  "browser_action": {
+    "default_popup": "popup.html",
+    "default_title": "HWU Tutee Manager"
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://myhwu.hw.ac.uk/HWSAS8/bwkkspgr.showpage*"],
+      "js": ["content.js"],
+      "css": ["content.css"]
+    }
+  ],
+  "icons": {
+    "48": "icon.svg"
+  }
+}

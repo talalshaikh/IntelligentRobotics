@@ -11,8 +11,8 @@ set -e
 # ============================================================
 
 # Tailscale connection (run 'tailscale status' to find hostname)
-WINDOWS_HOST=""  # e.g., "windows-pc" or "windows-pc.tailnet-name.ts.net"
-WINDOWS_USER=""  # e.g., "YourUsername"
+WINDOWS_HOST="beast"  # Tailscale hostname
+WINDOWS_USER=""  # e.g., "YourUsername" - FILL THIS IN
 
 # Local paths (Mac)
 LOCAL_MQ5="/Users/talalshaikh/Development/TrendStrat/TrendStratATR_cs.mq5"

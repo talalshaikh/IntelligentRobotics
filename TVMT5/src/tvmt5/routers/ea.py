@@ -5,10 +5,10 @@ to get pending trades, report execution status, breakeven triggers,
 trade closures, and account heartbeat information.
 """
 
-import uuid
 from datetime import datetime
 from decimal import Decimal
-from typing import List
+from typing import List, Literal
+from uuid import UUID
 
 from fastapi import APIRouter, Depends, Header, HTTPException
 from pydantic import BaseModel
@@ -56,7 +56,7 @@ class EAExecutedRequest(BaseModel):
         executed_price: Actual price at which the trade was executed.
     """
 
-    trade_id: str
+    trade_id: UUID
     mt5_ticket: int
     executed_price: float
 
@@ -84,7 +84,7 @@ class EAClosedRequest(BaseModel):
     mt5_ticket: int
     close_price: float
     profit_loss: float
-    close_reason: str  # "tp", "sl", "manual"
+    close_reason: Literal["tp", "sl", "manual"]
 
 
 class EAHeartbeatRequest(BaseModel):
@@ -195,7 +195,7 @@ async def report_executed(
     Raises:
         HTTPException: If the trade is not found.
     """
-    trade = await db.get(Trade, uuid.UUID(request.trade_id))
+    trade = await db.get(Trade, request.trade_id)
     if not trade:
         raise HTTPException(status_code=404, detail="Trade not found")
 

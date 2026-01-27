@@ -223,6 +223,37 @@ class TestEAExecutedEndpoint:
         finally:
             app.dependency_overrides.clear()
 
+    def test_executed_invalid_uuid_returns_422(self, setup_env) -> None:
+        """Test that executed endpoint returns 422 for invalid UUID format."""
+        from tvmt5.main import app
+        from tvmt5.database import get_db
+
+        mock_session = AsyncMock()
+
+        async def mock_get_db():
+            yield mock_session
+
+        app.dependency_overrides[get_db] = mock_get_db
+
+        try:
+            client = TestClient(app, raise_server_exceptions=False)
+            response = client.post(
+                "/api/ea/executed",
+                headers={"X-EA-API-Key": "test-ea-key"},
+                json={
+                    "trade_id": "not-a-valid-uuid",
+                    "mt5_ticket": 12345678,
+                    "executed_price": 1.0901,
+                },
+            )
+
+            assert response.status_code == 422
+            # Verify that validation error mentions the trade_id field
+            error_detail = response.json()["detail"]
+            assert any("trade_id" in str(err) for err in error_detail)
+        finally:
+            app.dependency_overrides.clear()
+
 
 class TestEABreakevenEndpoint:
     """Tests for POST /api/ea/breakeven endpoint."""
@@ -437,6 +468,38 @@ class TestEAClosedEndpoint:
 
             assert response.status_code == 404
             assert response.json()["detail"] == "Trade not found"
+        finally:
+            app.dependency_overrides.clear()
+
+    def test_closed_invalid_close_reason_returns_422(self, setup_env) -> None:
+        """Test that closed endpoint returns 422 for invalid close_reason."""
+        from tvmt5.main import app
+        from tvmt5.database import get_db
+
+        mock_session = AsyncMock()
+
+        async def mock_get_db():
+            yield mock_session
+
+        app.dependency_overrides[get_db] = mock_get_db
+
+        try:
+            client = TestClient(app, raise_server_exceptions=False)
+            response = client.post(
+                "/api/ea/closed",
+                headers={"X-EA-API-Key": "test-ea-key"},
+                json={
+                    "mt5_ticket": 12345678,
+                    "close_price": 1.0920,
+                    "profit_loss": 30.00,
+                    "close_reason": "invalid_reason",
+                },
+            )
+
+            assert response.status_code == 422
+            # Verify that validation error mentions the close_reason field
+            error_detail = response.json()["detail"]
+            assert any("close_reason" in str(err) for err in error_detail)
         finally:
             app.dependency_overrides.clear()
 

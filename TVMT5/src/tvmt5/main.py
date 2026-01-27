@@ -7,7 +7,7 @@ and includes the trade management API router.
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from tvmt5.routers import trades_router
+from tvmt5.routers import ea_router, trades_router
 
 app = FastAPI(title="TVMT5", version="0.1.0")
 
@@ -20,6 +20,7 @@ app.add_middleware(
 )
 
 app.include_router(trades_router)
+app.include_router(ea_router)
 
 
 @app.get("/health")

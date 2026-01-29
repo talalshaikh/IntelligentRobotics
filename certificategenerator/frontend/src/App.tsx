@@ -2,6 +2,7 @@ import { useState } from 'react';
 import CertificateForm from './components/CertificateForm';
 import CertificatePreview from './components/CertificatePreview';
 import { CertificateData } from './types';
+import { generateCertificatePDF, downloadPDF } from './lib/pdfGenerator';
 
 function App() {
   const [certificateData, setCertificateData] = useState<CertificateData>({
@@ -9,43 +10,26 @@ function App() {
     members: ['Alice Smith', 'Bob Jones', 'Charlie Brown'],
     award_type: '1st',
   });
-  const [previewUrl, setPreviewUrl] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
 
-  const handlePreview = async () => {
-    setLoading(true);
-    try {
-      const response = await fetch('/api/certificate/preview', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(certificateData),
-      });
-      const blob = await response.blob();
-      const url = URL.createObjectURL(blob);
-      setPreviewUrl(url);
-    } catch (error) {
-      console.error('Preview failed:', error);
-    }
-    setLoading(false);
-  };
-
   const handleDownload = async () => {
+    if (!certificateData.team_name.trim() || !certificateData.members[0]?.trim()) {
+      alert('Please enter a team name and at least one member');
+      return;
+    }
+
     setLoading(true);
     try {
-      const response = await fetch('/api/certificate/generate', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(certificateData),
+      const pdfBytes = await generateCertificatePDF({
+        teamName: certificateData.team_name,
+        members: certificateData.members.filter(m => m.trim()),
+        awardType: certificateData.award_type,
       });
-      const blob = await response.blob();
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `${certificateData.team_name.replace(/\s+/g, '_')}_certificate.pdf`;
-      a.click();
-      URL.revokeObjectURL(url);
+      const filename = `${certificateData.team_name.replace(/\s+/g, '_')}_certificate.pdf`;
+      downloadPDF(pdfBytes, filename);
     } catch (error) {
-      console.error('Download failed:', error);
+      console.error('PDF generation failed:', error);
+      alert('Failed to generate certificate. Please try again.');
     }
     setLoading(false);
   };
@@ -62,12 +46,14 @@ function App() {
         <CertificateForm
           data={certificateData}
           setData={setCertificateData}
-          onPreview={handlePreview}
           onDownload={handleDownload}
           loading={loading}
         />
-        <CertificatePreview data={certificateData} previewUrl={previewUrl} />
+        <CertificatePreview data={certificateData} />
       </main>
+      <footer className="max-w-7xl mx-auto mt-8 text-center text-gray-500 text-sm">
+        <p>Heriot-Watt University & BCS - The Chartered Institute for IT</p>
+      </footer>
     </div>
   );
 }

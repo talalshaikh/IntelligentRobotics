@@ -5,7 +5,7 @@
 TVMT5 consists of three components:
 1. **Python Backend** - FastAPI server handling API requests and GPT-4o parsing
 2. **MT5 Expert Advisor** - MQL5 EA running on MetaTrader 5
-3. **WhatsApp Bot** - Node.js sidecar for WhatsApp integration (optional)
+3. **Telegram Bot** - Python bot for trade submission via Telegram (optional)
 
 ---
 
@@ -18,7 +18,7 @@ TVMT5 consists of three components:
 - OpenAI API key (for GPT-4o Vision)
 
 ### Optional
-- Node.js 18+ (for WhatsApp bot)
+- Telegram bot token (create via @BotFather on Telegram)
 
 ---
 
@@ -151,37 +151,55 @@ pytest --cov=tvmt5 --cov-report=html
 
 ---
 
-## 3. WhatsApp Bot Setup (Optional)
+## 3. Telegram Bot Setup (Optional)
 
-### 3.1 Install Node.js Dependencies
+### 3.1 Create a Bot via BotFather
 
-```bash
-cd whatsapp
-npm install
+1. Open Telegram and search for `@BotFather`
+2. Send `/newbot` and follow the prompts
+3. Copy the bot token (e.g. `123456:ABC-DEF1234ghIkl-zyx57W2v1u123ew11`)
+
+### 3.2 Get User IDs
+
+Each authorized user needs to find their Telegram user ID:
+1. Search for `@userinfobot` on Telegram
+2. Send `/start` - it replies with your user ID
+3. Collect IDs from all 2-3 users who will use the bot
+
+### 3.3 Configure Environment
+
+Add to your `.env`:
+
+```env
+TELEGRAM_BOT_TOKEN=123456:ABC-DEF1234ghIkl-zyx57W2v1u123ew11
+TELEGRAM_ALLOWED_USERS=111111111,222222222,333333333
 ```
 
-### 3.2 Configure Environment
+Leave `TELEGRAM_ALLOWED_USERS` empty to allow anyone (not recommended).
+
+### 3.4 Start the Bot
 
 ```bash
-# Set API URL (default: http://localhost:8000)
-export API_URL=http://localhost:8000
-
-# Optional: Restrict to specific phone numbers
-export ALLOWED_NUMBERS=1234567890,0987654321
+# Make sure the FastAPI server is running first, then:
+uv run python run_telegram_bot.py
 ```
 
-### 3.3 Start the Bot
+The bot is now live. Send `/start` to your bot on Telegram to verify.
 
-```bash
-npm start
-```
+### 3.5 Usage
 
-On first run:
-1. A QR code appears in terminal
-2. Open WhatsApp on your phone
-3. Go to Settings → Linked Devices → Link a Device
-4. Scan the QR code
-5. Session is saved in `whatsapp/session/`
+1. Send a TradingView screenshot to the bot
+2. Bot replies with parsed trade details + inline buttons
+3. Tap **Execute Now** or **Wait for Price** to confirm
+4. Tap **Change Lot Size** to adjust, then confirm
+5. Bot notifies you on execution, breakeven, and close
+
+### 3.6 Available Commands
+
+- `/start` - Welcome message
+- `/trades` - View recent trades
+- `/account` - Check MT5 account status
+- `/help` - Usage instructions
 
 ---
 
@@ -250,37 +268,21 @@ services:
     volumes:
       - uploads:/app/uploads
 
-  whatsapp:
-    build:
-      context: ./whatsapp
-      dockerfile: Dockerfile
+  telegram:
+    build: .
+    command: python run_telegram_bot.py
     environment:
-      API_URL: http://api:8000
-      ALLOWED_NUMBERS: ${ALLOWED_NUMBERS:-}
-    volumes:
-      - whatsapp_session:/app/session
+      DATABASE_URL: postgresql+asyncpg://tvmt5:${DB_PASSWORD}@db:5432/tvmt5
+      OPENAI_API_KEY: ${OPENAI_API_KEY}
+      EA_API_KEY: ${EA_API_KEY}
+      TELEGRAM_BOT_TOKEN: ${TELEGRAM_BOT_TOKEN}
+      TELEGRAM_ALLOWED_USERS: ${TELEGRAM_ALLOWED_USERS:-}
     depends_on:
       - api
 
 volumes:
   postgres_data:
   uploads:
-  whatsapp_session:
-```
-
-Create `whatsapp/Dockerfile`:
-
-```dockerfile
-FROM node:18-slim
-
-WORKDIR /app
-
-COPY package*.json ./
-RUN npm install --production
-
-COPY index.js .
-
-CMD ["node", "index.js"]
 ```
 
 Deploy:
@@ -293,7 +295,8 @@ OPENAI_API_KEY=sk-your-openai-key
 EA_API_KEY=your-secure-ea-api-key
 DEFAULT_RISK_PERCENT=1.0
 MAX_SLIPPAGE_PIPS=3
-ALLOWED_NUMBERS=
+TELEGRAM_BOT_TOKEN=your-bot-token
+TELEGRAM_ALLOWED_USERS=111111111,222222222
 EOF
 
 # Start services
@@ -385,7 +388,7 @@ sudo systemctl reload nginx
 - [ ] Generate strong `EA_API_KEY` (32+ characters)
 - [ ] Restrict database access to localhost
 - [ ] Configure firewall (allow only 80, 443)
-- [ ] Set `ALLOWED_NUMBERS` for WhatsApp bot
+- [ ] Set `TELEGRAM_ALLOWED_USERS` to restrict bot access
 - [ ] Update CORS origins in `main.py` for production
 - [ ] Regular backups of PostgreSQL database
 - [ ] Keep dependencies updated
@@ -417,15 +420,17 @@ python -c "from tvmt5.database import engine; print('OK')"
    WebRequest("GET", "http://your-server:8000/health", ...)
    ```
 
-### WhatsApp Bot Issues
+### Telegram Bot Issues
 
 ```bash
-# Clear session and re-authenticate
-rm -rf whatsapp/session
-npm start
+# Verify bot token works
+curl https://api.telegram.org/bot<YOUR_TOKEN>/getMe
 
-# Check Node.js logs
-DEBUG=* npm start
+# Check bot logs
+uv run python run_telegram_bot.py
+
+# Get your user ID (send /start to @userinfobot on Telegram)
+# Then add to TELEGRAM_ALLOWED_USERS in .env
 ```
 
 ### Database Issues
@@ -459,8 +464,8 @@ alembic upgrade head
 # Restart services
 sudo systemctl restart tvmt5
 
-# Update WhatsApp bot
-cd whatsapp && npm install
+# Restart Telegram bot
+# (it shares the same Python environment, no separate install needed)
 ```
 
 ---
@@ -469,8 +474,8 @@ cd whatsapp && npm install
 
 ```
 ┌─────────────────┐     ┌─────────────────┐
-│   WhatsApp      │────▶│                 │
-│   (Baileys)     │     │   FastAPI       │
+│   Telegram Bot  │────▶│                 │
+│   (python)      │     │   FastAPI       │
 └─────────────────┘     │   Server        │
                         │                 │
 ┌─────────────────┐     │  - Upload API   │     ┌─────────────────┐

@@ -29,6 +29,8 @@ class Settings(BaseSettings):
     default_risk_percent: float = 1.0
     max_slippage_pips: int = 3
     upload_dir: str = "uploads"
+    telegram_bot_token: str = ""
+    telegram_allowed_users: str = ""
 
 
 @lru_cache()

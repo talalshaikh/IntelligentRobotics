@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TVMT5 - Settings</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><a href="/" class="back-link">&larr; TVMT5</a></h1>
+            <div class="header-right">
+                <a href="/journal" class="nav-link">Journal</a>
+                <div id="status" class="status offline">MT5: Offline</div>
+            </div>
+        </header>
+
+        <section class="settings-section">
+            <h2>Settings</h2>
+            <div class="settings-form">
+                <div class="settings-group">
+                    <h3>Risk Management</h3>
+                    <div class="setting-row">
+                        <label for="risk-percent">Risk per trade (%)</label>
+                        <input type="number" id="risk-percent" step="0.1" min="0.1" max="10.0">
+                    </div>
+                    <div class="setting-row">
+                        <label for="default-lot">Default lot size</label>
+                        <input type="number" id="default-lot" step="0.01" min="0.01" placeholder="Auto-calculate">
+                    </div>
+                </div>
+
+                <div class="settings-group">
+                    <h3>Breakeven</h3>
+                    <div class="setting-row">
+                        <label for="breakeven-enabled">Move to breakeven</label>
+                        <label class="toggle">
+                            <input type="checkbox" id="breakeven-enabled">
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                    <div class="setting-row">
+                        <label for="breakeven-rr">Trigger at R:R</label>
+                        <input type="number" id="breakeven-rr" step="0.1" min="0.5" max="3.0">
+                    </div>
+                </div>
+
+                <div class="settings-group">
+                    <h3>Execution</h3>
+                    <div class="setting-row">
+                        <label for="auto-detect-pips">Auto-detect threshold (pips)</label>
+                        <input type="number" id="auto-detect-pips" step="1" min="1" max="50">
+                    </div>
+                </div>
+
+                <div class="actions">
+                    <button id="btn-save" class="btn btn-primary">Save Settings</button>
+                    <span id="save-status" class="save-status"></span>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <footer style="text-align: center; padding: 20px; margin-top: 40px; color: #888; font-size: 14px;">
+        Made with &#10084;&#65039; for Sweet Joy | <a href="https://masterhectorramos.com" target="_blank" style="color: #00d4ff; text-decoration: none;">Masters Apprentice</a>
+    </footer>
+
+    <script src="/static/settings.js"></script>
+</body>
+</html>

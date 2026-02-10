@@ -6,7 +6,7 @@
 
 body {
     font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    background: #1a1a2e;
+    background: linear-gradient(135deg, #0a0e1a 0%, #111827 40%, #0f172a 100%);
     color: #eee;
     min-height: 100vh;
 }
@@ -52,7 +52,9 @@ h2 {
 }
 
 .upload-section, .confirmation-section, .trades-section {
-    background: #16213e;
+    background: rgba(22, 33, 62, 0.6);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.05);
     border-radius: 10px;
     padding: 20px;
     margin-bottom: 20px;
@@ -172,3 +174,386 @@ th {
 
 .direction-buy { color: #00ff88; }
 .direction-sell { color: #ff4444; }
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.settings-link {
+    color: #888;
+    font-size: 24px;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.settings-link:hover {
+    color: #00d4ff;
+}
+
+.back-link {
+    color: #00d4ff;
+    text-decoration: none;
+}
+
+.settings-section {
+    background: rgba(22, 33, 62, 0.6);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+.settings-form {
+    max-width: 500px;
+}
+
+.settings-group {
+    margin-bottom: 24px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid #333;
+}
+
+.settings-group:last-of-type {
+    border-bottom: none;
+}
+
+.settings-group h3 {
+    color: #888;
+    font-size: 14px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+}
+
+.setting-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.setting-row label:first-child {
+    color: #ccc;
+}
+
+.setting-row input[type="number"] {
+    width: 100px;
+    text-align: right;
+}
+
+.toggle {
+    position: relative;
+    display: inline-block;
+    width: 48px;
+    height: 26px;
+}
+
+.toggle input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.toggle-slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: #333;
+    border-radius: 26px;
+    transition: 0.3s;
+}
+
+.toggle-slider::before {
+    content: "";
+    position: absolute;
+    height: 20px;
+    width: 20px;
+    left: 3px;
+    bottom: 3px;
+    background: #888;
+    border-radius: 50%;
+    transition: 0.3s;
+}
+
+.toggle input:checked + .toggle-slider {
+    background: #0a3d2e;
+}
+
+.toggle input:checked + .toggle-slider::before {
+    background: #00ff88;
+    transform: translateX(22px);
+}
+
+.save-status {
+    color: #00ff88;
+    font-size: 14px;
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+.save-status.visible {
+    opacity: 1;
+}
+
+/* Journal Styles */
+
+.nav-link {
+    color: #888;
+    text-decoration: none;
+    font-size: 14px;
+    transition: color 0.3s;
+}
+.nav-link:hover, .nav-link.active {
+    color: #00d4ff;
+}
+
+.journal-summary {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+.stat-card {
+    background: rgba(22, 33, 62, 0.6);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+    padding: 16px 24px;
+    flex: 1;
+    min-width: 140px;
+    text-align: center;
+}
+.stat-value {
+    font-size: 28px;
+    font-weight: bold;
+    color: #eee;
+}
+.stat-value.positive { color: #00ff88; }
+.stat-value.negative { color: #ff4444; }
+.stat-label {
+    font-size: 12px;
+    color: #888;
+    text-transform: uppercase;
+    margin-top: 4px;
+}
+
+.filter-row {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 20px;
+    align-items: center;
+}
+.filter-row select {
+    background: #0f0f23;
+    border: 1px solid #333;
+    color: #eee;
+    padding: 8px 12px;
+    border-radius: 5px;
+    font-size: 14px;
+}
+
+.journal-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 16px;
+}
+.journal-card {
+    background: rgba(22, 33, 62, 0.6);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+    padding: 20px;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+.journal-card:hover {
+    border-color: #00d4ff;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 20px rgba(0, 212, 255, 0.1);
+}
+.journal-card .card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+.journal-card .card-instrument {
+    font-size: 18px;
+    font-weight: bold;
+    color: #eee;
+}
+.journal-card .card-prices {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-bottom: 12px;
+    font-size: 13px;
+}
+.journal-card .card-prices .price-label {
+    color: #888;
+    font-size: 11px;
+}
+.journal-card .card-prices .price-value {
+    color: #ccc;
+}
+.journal-card .card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+    color: #888;
+}
+
+.badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 600;
+}
+.badge-buy {
+    background: rgba(0, 255, 136, 0.15);
+    color: #00ff88;
+}
+.badge-sell {
+    background: rgba(255, 68, 68, 0.15);
+    color: #ff4444;
+}
+
+.screenshot-indicator {
+    color: #888;
+    font-size: 16px;
+}
+.screenshot-indicator.has-screenshot {
+    color: #00d4ff;
+}
+
+.detail-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-top: 20px;
+}
+@media (max-width: 768px) {
+    .detail-layout {
+        grid-template-columns: 1fr;
+    }
+}
+.detail-screenshot {
+    background: rgba(22, 33, 62, 0.6);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+    padding: 20px;
+}
+.screenshot-container {
+    background: #0a0e1a;
+    border-radius: 8px;
+    padding: 10px;
+    text-align: center;
+    min-height: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.screenshot-container img {
+    max-width: 100%;
+    border-radius: 4px;
+    cursor: pointer;
+}
+.screenshot-container .no-screenshot {
+    color: #888;
+    font-size: 14px;
+}
+.detail-info {
+    background: rgba(22, 33, 62, 0.6);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+    padding: 20px;
+}
+.detail-info h3 {
+    color: #888;
+    font-size: 14px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    margin-top: 20px;
+}
+.detail-info h3:first-child {
+    margin-top: 0;
+}
+
+.timeline {
+    position: relative;
+    padding-left: 24px;
+}
+.timeline::before {
+    content: '';
+    position: absolute;
+    left: 7px;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: #333;
+}
+.timeline-item {
+    position: relative;
+    margin-bottom: 16px;
+    font-size: 14px;
+}
+.timeline-dot {
+    position: absolute;
+    left: -20px;
+    top: 4px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #333;
+    border: 2px solid #555;
+}
+.timeline-dot.active {
+    background: #00d4ff;
+    border-color: #00d4ff;
+}
+.timeline-item .timeline-label {
+    color: #888;
+    font-size: 12px;
+}
+.timeline-item .timeline-value {
+    color: #eee;
+}
+
+.parsed-data {
+    background: #0a0e1a;
+    border: 1px solid #333;
+    border-radius: 8px;
+    padding: 16px;
+    font-family: 'SF Mono', 'Fira Code', monospace;
+    font-size: 13px;
+    color: #ccc;
+    overflow-x: auto;
+    max-height: 400px;
+    overflow-y: auto;
+    white-space: pre-wrap;
+    word-break: break-word;
+}
+details summary {
+    cursor: pointer;
+    color: #888;
+    font-size: 14px;
+    padding: 8px 0;
+}
+details summary:hover {
+    color: #00d4ff;
+}
+
+.journal-section {
+    background: rgba(22, 33, 62, 0.6);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 20px;
+}

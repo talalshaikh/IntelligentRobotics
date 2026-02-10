@@ -80,6 +80,8 @@ class TradeResponse(TradeBase):
         executed_at: Timestamp when trade was executed in MT5.
         closed_at: Timestamp when trade was closed.
         profit_loss: Final profit or loss when trade is closed.
+        screenshot_url: URL to the original TradingView screenshot.
+        parsed_data: Raw parsed data from GPT-4 Vision as dict.
     """
 
     model_config = ConfigDict(from_attributes=True)
@@ -92,6 +94,8 @@ class TradeResponse(TradeBase):
     executed_at: Optional[datetime] = None
     closed_at: Optional[datetime] = None
     profit_loss: Optional[Decimal] = None
+    screenshot_url: Optional[str] = None
+    parsed_data: Optional[dict] = None
 
 
 class ParsedTradeResponse(BaseModel):
@@ -122,6 +126,9 @@ class ParsedTradeResponse(BaseModel):
     risk_reward: float
     suggested_lot_size: Decimal
     confidence: str
+    suggested_execution_mode: Optional[str] = None
+    execution_mode_reason: Optional[str] = None
+    current_price: Optional[Decimal] = None
 
 
 class UploadResponse(BaseModel):
@@ -166,23 +173,20 @@ class SettingsRequest(BaseModel):
     """Schema for updating user settings.
 
     All fields are optional to support partial updates.
-
-    Attributes:
-        risk_percent: Risk percentage per trade (e.g., 1.0 for 1%).
-        default_lot: Default lot size if not calculating from risk.
     """
 
     risk_percent: Optional[Decimal] = None
     default_lot: Optional[Decimal] = None
+    breakeven_enabled: Optional[bool] = None
+    breakeven_rr: Optional[Decimal] = None
+    auto_detect_pips: Optional[int] = None
 
 
 class SettingsResponse(BaseModel):
-    """Schema for user settings response.
-
-    Attributes:
-        risk_percent: Current risk percentage per trade.
-        default_lot: Current default lot size (None if using risk calculation).
-    """
+    """Schema for user settings response."""
 
     risk_percent: Decimal
     default_lot: Optional[Decimal] = None
+    breakeven_enabled: bool
+    breakeven_rr: Decimal
+    auto_detect_pips: int

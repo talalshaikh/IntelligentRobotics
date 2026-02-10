@@ -11,12 +11,13 @@ from decimal import Decimal
 from typing import List
 
 from fastapi import APIRouter, Depends, File, HTTPException, UploadFile
+from fastapi.responses import FileResponse
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from tvmt5.config import get_settings
 from tvmt5.database import get_db
-from tvmt5.models import AccountInfo, ExecutionMode, Trade, TradeStatus
+from tvmt5.models import AccountInfo, ExecutionMode, Trade, TradeStatus, User
 from tvmt5.schemas import (
     AccountResponse,
     ParsedTradeResponse,
@@ -69,9 +70,13 @@ async def upload_screenshot(
     with open(filepath, "wb") as f:
         f.write(image_bytes)
 
-    # Get account balance for lot calculation
+    # Get account info for lot calculation and live prices
     account = await db.scalar(select(AccountInfo).where(AccountInfo.id == 1))
+    user = await db.scalar(select(User).limit(1))
     balance = account.balance if account else Decimal("10000")
+    live_prices = account.live_prices if account else None
+    risk_pct = Decimal(str(user.risk_percent)) if user else Decimal(str(settings.default_risk_percent))
+    detect_pips = user.auto_detect_pips if user else 5
 
     # Calculate lot size
     lot_size = calculator.calculate_lot_size(
@@ -79,7 +84,7 @@ async def upload_screenshot(
         entry=Decimal(str(parsed.entry)),
         stop_loss=Decimal(str(parsed.stop_loss)),
         account_balance=balance,
-        risk_percent=Decimal(str(settings.default_risk_percent)),
+        risk_percent=risk_pct,
     )
 
     # Calculate pips
@@ -113,6 +118,15 @@ async def upload_screenshot(
     # Calculate R:R
     rr = float(tp_pips) / float(sl_pips) if sl_pips > 0 else 0
 
+    # Auto-detect execution mode from live prices
+    suggested_mode, mode_reason, current_price = calculator.suggest_execution_mode(
+        instrument=parsed.instrument,
+        direction=parsed.direction,
+        entry_price=Decimal(str(parsed.entry)),
+        live_prices=live_prices,
+        threshold_pips=detect_pips,
+    )
+
     return UploadResponse(
         trade_id=trade.id,
         parsed=ParsedTradeResponse(
@@ -126,6 +140,9 @@ async def upload_screenshot(
             risk_reward=round(rr, 2),
             suggested_lot_size=lot_size,
             confidence=parsed.confidence,
+            suggested_execution_mode=suggested_mode,
+            execution_mode_reason=mode_reason,
+            current_price=current_price,
         ),
         message="Trade parsed successfully. Please confirm to execute.",
     )
@@ -288,3 +305,32 @@ async def get_account(db: AsyncSession = Depends(get_db)) -> AccountResponse:
         is_online=is_online,
         last_heartbeat=account.last_heartbeat,
     )
+
+
+@router.get("/screenshots/{filename}")
+async def get_screenshot(filename: str) -> FileResponse:
+    """Serve a trade screenshot by filename.
+
+    Validates the filename to prevent path traversal attacks, then serves
+    the image file from the configured upload directory.
+
+    Args:
+        filename: The screenshot filename (e.g., 'abc123.png').
+
+    Returns:
+        FileResponse with the screenshot image.
+
+    Raises:
+        HTTPException: If filename contains path traversal characters or file not found.
+    """
+    # Reject path traversal attempts
+    if "/" in filename or "\\" in filename or ".." in filename:
+        raise HTTPException(status_code=400, detail="Invalid filename")
+
+    settings = get_settings()
+    filepath = os.path.join(settings.upload_dir, filename)
+
+    if not os.path.isfile(filepath):
+        raise HTTPException(status_code=404, detail="Screenshot not found")
+
+    return FileResponse(filepath, media_type="image/png")

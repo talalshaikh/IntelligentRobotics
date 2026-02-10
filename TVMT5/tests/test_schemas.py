@@ -164,11 +164,15 @@ class TestTradeResponse:
             executed_at=now,
             closed_at=None,
             profit_loss=None,
+            screenshot_url="/uploads/abc123.png",
+            parsed_data={"confidence": "high", "raw_text": "BUY EURUSD"},
         )
         assert response.id == trade_id
         assert response.status == "active"
         assert response.mt5_ticket == 12345678
         assert response.created_at == now
+        assert response.screenshot_url == "/uploads/abc123.png"
+        assert response.parsed_data == {"confidence": "high", "raw_text": "BUY EURUSD"}
 
     def test_trade_response_minimal_data(self) -> None:
         """Test TradeResponse with only required fields."""
@@ -190,6 +194,31 @@ class TestTradeResponse:
         assert response.executed_at is None
         assert response.closed_at is None
         assert response.profit_loss is None
+        assert response.screenshot_url is None
+        assert response.parsed_data is None
+
+    def test_trade_response_screenshot_and_parsed_data(self) -> None:
+        """Test TradeResponse screenshot_url and parsed_data fields."""
+        trade_id = uuid.uuid4()
+        now = datetime.utcnow()
+        parsed = {"instrument": "XAUUSD", "direction": "SELL", "confidence": "medium"}
+        response = TradeResponse(
+            id=trade_id,
+            instrument="XAUUSD",
+            direction="SELL",
+            entry_price=Decimal("2045.00"),
+            stop_loss=Decimal("2050.00"),
+            take_profit=Decimal("2035.00"),
+            lot_size=Decimal("0.20"),
+            status="active",
+            execution_mode="wait_for_price",
+            created_at=now,
+            screenshot_url="/uploads/screenshot-uuid.png",
+            parsed_data=parsed,
+        )
+        assert response.screenshot_url == "/uploads/screenshot-uuid.png"
+        assert response.parsed_data == parsed
+        assert response.parsed_data["confidence"] == "medium"
 
     def test_trade_response_closed_trade(self) -> None:
         """Test TradeResponse for a closed trade with profit/loss."""
@@ -256,6 +285,45 @@ class TestParsedTradeResponse:
             confidence="low",
         )
         assert parsed.confidence == "low"
+
+    def test_parsed_trade_response_with_execution_suggestion(self) -> None:
+        """Test ParsedTradeResponse includes execution mode suggestion fields."""
+        parsed = ParsedTradeResponse(
+            instrument="EURUSD",
+            direction="BUY",
+            entry_price=Decimal("1.0900"),
+            stop_loss=Decimal("1.0850"),
+            take_profit=Decimal("1.0980"),
+            sl_pips=50,
+            tp_pips=80,
+            risk_reward=1.6,
+            suggested_lot_size=Decimal("0.10"),
+            confidence="high",
+            suggested_execution_mode="immediate",
+            execution_mode_reason="Entry is 2 pips from market",
+            current_price=Decimal("1.0902"),
+        )
+        assert parsed.suggested_execution_mode == "immediate"
+        assert parsed.execution_mode_reason == "Entry is 2 pips from market"
+        assert parsed.current_price == Decimal("1.0902")
+
+    def test_parsed_trade_response_suggestion_fields_optional(self) -> None:
+        """Test that execution suggestion fields default to None."""
+        parsed = ParsedTradeResponse(
+            instrument="EURUSD",
+            direction="BUY",
+            entry_price=Decimal("1.0900"),
+            stop_loss=Decimal("1.0850"),
+            take_profit=Decimal("1.0980"),
+            sl_pips=50,
+            tp_pips=80,
+            risk_reward=1.6,
+            suggested_lot_size=Decimal("0.10"),
+            confidence="high",
+        )
+        assert parsed.suggested_execution_mode is None
+        assert parsed.execution_mode_reason is None
+        assert parsed.current_price is None
 
 
 class TestUploadResponse:
@@ -342,6 +410,9 @@ class TestSettingsSchemas:
         settings = SettingsResponse(
             risk_percent=Decimal("1.0"),
             default_lot=Decimal("0.05"),
+            breakeven_enabled=True,
+            breakeven_rr=Decimal("1.0"),
+            auto_detect_pips=5,
         )
         assert settings.risk_percent == Decimal("1.0")
         assert settings.default_lot == Decimal("0.05")
@@ -350,9 +421,36 @@ class TestSettingsSchemas:
         """Test SettingsResponse without default lot."""
         settings = SettingsResponse(
             risk_percent=Decimal("2.5"),
+            breakeven_enabled=True,
+            breakeven_rr=Decimal("1.0"),
+            auto_detect_pips=5,
         )
         assert settings.risk_percent == Decimal("2.5")
         assert settings.default_lot is None
+
+    def test_settings_request_breakeven_fields(self) -> None:
+        """Test SettingsRequest with breakeven fields."""
+        settings = SettingsRequest(
+            breakeven_enabled=False,
+            breakeven_rr=Decimal("1.5"),
+            auto_detect_pips=10,
+        )
+        assert settings.breakeven_enabled is False
+        assert settings.breakeven_rr == Decimal("1.5")
+        assert settings.auto_detect_pips == 10
+
+    def test_settings_response_all_fields(self) -> None:
+        """Test SettingsResponse with all fields including breakeven."""
+        settings = SettingsResponse(
+            risk_percent=Decimal("1.0"),
+            default_lot=Decimal("0.10"),
+            breakeven_enabled=True,
+            breakeven_rr=Decimal("1.0"),
+            auto_detect_pips=5,
+        )
+        assert settings.breakeven_enabled is True
+        assert settings.breakeven_rr == Decimal("1.0")
+        assert settings.auto_detect_pips == 5
 
 
 class TestSchemaFromORM:
@@ -377,7 +475,11 @@ class TestSchemaFromORM:
             "executed_at": None,
             "closed_at": None,
             "profit_loss": None,
+            "screenshot_url": "/uploads/test-uuid.png",
+            "parsed_data": {"raw": "data"},
         }
         response = TradeResponse(**data)
         assert response.id == trade_id
         assert response.instrument == "EURUSD"
+        assert response.screenshot_url == "/uploads/test-uuid.png"
+        assert response.parsed_data == {"raw": "data"}

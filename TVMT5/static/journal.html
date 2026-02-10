@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TVMT5 - Trade Journal</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><a href="/" class="back-link">&larr; TVMT5</a></h1>
+            <div class="header-right">
+                <a href="/journal" class="nav-link active">Journal</a>
+                <a href="/settings" class="settings-link" title="Settings">&#9881;</a>
+                <div id="status" class="status offline">MT5: Offline</div>
+            </div>
+        </header>
+
+        <!-- LIST VIEW (default) -->
+        <div id="journal-list">
+            <!-- Summary stats bar -->
+            <div class="journal-summary">
+                <div class="stat-card">
+                    <div class="stat-value" id="stat-total">0</div>
+                    <div class="stat-label">Total Trades</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="stat-wins" style="color: #00ff88;">0</div>
+                    <div class="stat-label">Wins</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="stat-losses" style="color: #ff4444;">0</div>
+                    <div class="stat-label">Losses</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="stat-pnl">$0.00</div>
+                    <div class="stat-label">Total P/L</div>
+                </div>
+            </div>
+
+            <!-- Filters row -->
+            <div class="filter-row">
+                <select id="filter-status">
+                    <option value="all">All</option>
+                    <option value="active">Active</option>
+                    <option value="closed_won">Closed Won</option>
+                    <option value="closed_lost">Closed Lost</option>
+                </select>
+                <select id="filter-instrument">
+                    <option value="all">All Instruments</option>
+                </select>
+            </div>
+
+            <!-- Card grid -->
+            <div class="journal-cards" id="journal-cards">
+            </div>
+        </div>
+
+        <!-- DETAIL VIEW (hidden by default) -->
+        <div id="journal-detail" class="hidden">
+            <button class="btn btn-secondary" onclick="showList()">&larr; Back to Journal</button>
+
+            <div class="detail-layout">
+                <!-- Left column: Screenshot -->
+                <div class="detail-screenshot">
+                    <div class="screenshot-container" id="detail-screenshot-container">
+                        <p style="color: #888; text-align: center; padding: 40px;">No screenshot</p>
+                    </div>
+                </div>
+
+                <!-- Right column: Trade info -->
+                <div class="detail-info">
+                    <h2 id="detail-title"></h2>
+
+                    <!-- Price levels -->
+                    <div class="settings-group">
+                        <h3>Price Levels</h3>
+                        <div class="setting-row">
+                            <span style="color: #ccc;">Entry</span>
+                            <span id="detail-entry" style="font-weight: bold;"></span>
+                        </div>
+                        <div class="setting-row">
+                            <span style="color: #ccc;">Stop Loss</span>
+                            <span id="detail-sl" style="font-weight: bold; color: #ff4444;"></span>
+                        </div>
+                        <div class="setting-row">
+                            <span style="color: #ccc;">Take Profit</span>
+                            <span id="detail-tp" style="font-weight: bold; color: #00ff88;"></span>
+                        </div>
+                        <div class="setting-row">
+                            <span style="color: #ccc;">Lot Size</span>
+                            <span id="detail-lot" style="font-weight: bold;"></span>
+                        </div>
+                    </div>
+
+                    <!-- Timeline -->
+                    <div class="settings-group">
+                        <h3>Timeline</h3>
+                        <div class="timeline">
+                            <div class="timeline-item">
+                                <span class="timeline-dot" style="background: #00d4ff;"></span>
+                                <span style="color: #888;">Created:</span>
+                                <span id="detail-created"></span>
+                            </div>
+                            <div class="timeline-item" id="detail-executed-row">
+                                <span class="timeline-dot" style="background: #00ff88;"></span>
+                                <span style="color: #888;">Executed:</span>
+                                <span id="detail-executed"></span>
+                            </div>
+                            <div class="timeline-item" id="detail-closed-row">
+                                <span class="timeline-dot" style="background: #ff4444;"></span>
+                                <span style="color: #888;">Closed:</span>
+                                <span id="detail-closed"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Result -->
+                    <div class="settings-group">
+                        <h3>Result</h3>
+                        <div class="setting-row">
+                            <span style="color: #ccc;">Status</span>
+                            <span id="detail-status" style="font-weight: bold;"></span>
+                        </div>
+                        <div class="setting-row">
+                            <span style="color: #ccc;">P/L</span>
+                            <span id="detail-pnl" style="font-weight: bold;"></span>
+                        </div>
+                        <div class="setting-row">
+                            <span style="color: #ccc;">Execution Mode</span>
+                            <span id="detail-mode"></span>
+                        </div>
+                        <div class="setting-row">
+                            <span style="color: #ccc;">MT5 Ticket</span>
+                            <span id="detail-ticket"></span>
+                        </div>
+                    </div>
+
+                    <!-- GPT-4 Analysis -->
+                    <div class="settings-group">
+                        <details>
+                            <summary style="cursor: pointer; color: #ccc; font-size: 14px; text-transform: uppercase;">GPT-4 Analysis</summary>
+                            <pre class="parsed-data" id="detail-parsed-data"></pre>
+                        </details>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer style="text-align: center; padding: 20px; margin-top: 40px; color: #888; font-size: 14px;">
+        Made with &#10084;&#65039; for Sweet Joy | <a href="https://masterhectorramos.com" target="_blank" style="color: #00d4ff; text-decoration: none;">Masters Apprentice</a>
+    </footer>
+
+    <script src="/static/journal.js"></script>
+</body>
+</html>

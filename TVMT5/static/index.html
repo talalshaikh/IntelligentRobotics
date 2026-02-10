@@ -10,13 +10,17 @@
     <div class="container">
         <header>
             <h1>TVMT5</h1>
-            <div id="status" class="status offline">MT5: Offline</div>
+            <div class="header-right">
+                <a href="/journal" class="nav-link">Journal</a>
+                <a href="/settings" class="settings-link" title="Settings">&#9881;</a>
+                <div id="status" class="status offline">MT5: Offline</div>
+            </div>
         </header>
 
         <section class="upload-section">
             <h2>Upload Screenshot</h2>
             <div id="drop-zone" class="drop-zone">
-                <p>Drag & drop screenshot here or click to upload</p>
+                <p>Drag & drop, click to upload, or paste (Ctrl+V)</p>
                 <input type="file" id="file-input" accept="image/*" hidden>
             </div>
         </section>
@@ -89,6 +93,10 @@
             </table>
         </section>
     </div>
+
+    <footer style="text-align: center; padding: 20px; margin-top: 40px; color: #888; font-size: 14px;">
+        Made with ❤️ for Sweet Joy | <a href="https://masterhectorramos.com" target="_blank" style="color: #00d4ff; text-decoration: none;">Masters Apprentice</a>
+    </footer>
 
     <script src="/static/app.js"></script>
 </body>
